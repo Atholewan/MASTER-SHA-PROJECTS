@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mukando | MASTER SHA GLOBAL</title>
+<link rel="icon" href="data:,">
+<script>try{const t=localStorage.getItem('mk-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="claude:search" content="A mukando (rotating savings club) tracker. Add members, set the contribution and payout order, tick who has paid each round and record who receives the pot. A navy and gold MASTER SHA GLOBAL page with a ring of members.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://gblejoglmaesjjjdckum.supabase.co" crossorigin>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0b1f3a;--soft:#5e6c80;--line:#dde3ed;--sun:#c9a24b;--paid:#197a4b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#070e22;--card:#111d3a;--ink:#eef2fa;--soft:#a9b6d0;--line:#26375e;--paid:#5fd39a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#070e22;--card:#111d3a;--ink:#eef2fa;--soft:#a9b6d0;--line:#26375e;--paid:#5fd39a;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem 1rem 3rem}
+h1{font-size:2rem;margin:0}h2{font-size:1.2rem;margin:2rem 0 .5rem}
+p{color:var(--soft);margin:.25rem 0 .75rem}
+label{display:block;margin:.6rem 0 .2rem}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.55rem .7rem}
+input:not([type=checkbox]),select{width:100%}
+button{cursor:pointer}
+button.main{background:var(--sun);border-color:var(--sun);color:#0b1f3a;font-weight:700;width:100%;margin-top:1rem}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.row span{flex:1;overflow-wrap:anywhere}
+.row input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--paid)}
+.paid{color:var(--paid);font-weight:700}
+#ring{position:relative;width:min(100%,19rem);aspect-ratio:1;margin:1.5rem auto}
+#ring i{position:absolute;width:3rem;height:3rem;margin:-1.5rem;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--card);border:2px solid var(--line)}
+#ring i.done{background:var(--paid);border-color:var(--paid);color:var(--bg)}
+#ring i.now{background:var(--sun);border-color:var(--sun);color:#0b1f3a;transform:scale(1.25)}
+#pot{position:absolute;inset:22%;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow-wrap:anywhere}
+#pot b{font-size:1.8rem;line-height:1.1}
+#msg{color:var(--ink);font-weight:700}
+.logo{display:block;max-height:4.5rem;max-width:60%;margin:0 0 .75rem}
+.av{width:2.5rem;height:2.5rem;border-radius:50%;object-fit:cover;background:var(--line);display:inline-grid;place-items:center;font-weight:700;flex:none!important}
+.av.big{width:7rem;height:7rem;font-size:2rem;border:4px solid #c9a24b}
+.hero{background:#0b1f3a;color:#fff;border-radius:1.25rem;padding:1.5rem 1rem;text-align:center;margin:1rem 0;display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.hero strong{font-size:1.7rem;overflow-wrap:anywhere}.hero b{font-size:2.6rem;color:#c9a24b;line-height:1.1}
+.queue{display:flex;gap:.6rem;overflow-x:auto;padding:.25rem 0}
+.queue div{flex:0 0 7.5rem;background:var(--card);border-radius:.9rem;padding:.75rem .4rem;text-align:center;overflow-wrap:anywhere}
+.queue div:first-child{outline:2px solid #c9a24b;outline-offset:-2px}
+.queue small{display:block;color:var(--soft)}
+#ring i img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.panel{background:var(--card);border-radius:1rem;padding:1rem;margin:.5rem 0;text-align:center}
+.panel label{text-align:left}
+.brandbar{background:#040925;color:#fff;text-align:center;padding:.75rem 1rem 1rem;border-bottom:3px solid #c9a24b}
+.brandbar img{width:8.5rem;height:auto;display:block;margin:0 auto}
+.brandbar strong{display:block;color:#e2c277;font-size:1.25rem;letter-spacing:.06em}
+h1{text-align:center}h2{border-left:4px solid #c9a24b;padding-left:.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem;margin:1rem 0}
+.card h2{margin-top:0}.card .row:last-child{border-bottom:0}
+.who{display:flex;align-items:center;gap:.8rem;margin:1rem 0;padding:.8rem 1rem;border-radius:1.25rem;background:linear-gradient(120deg,#040925,#14305e);border:1px solid #c9a24b;color:#fff}
+.who i{flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3dc9a,#c9a24b);color:#040925;font:italic 700 1.5rem 'Playfair Display',Georgia,serif}
+.who div{flex:1;min-width:0}.who small{display:block;color:#c3cde0}
+.who strong{display:block;font:italic 700 1.55rem/1.2 'Playfair Display',Georgia,serif;color:#e9cd85;overflow-wrap:anywhere}
+.who button{background:transparent;color:#fff;border-color:#c9a24b;font-size:.85rem}
+#status{display:block;text-align:right;font-size:.85rem;color:var(--soft);min-height:1.2em}
+button.wa{background:#0f7a40;border-color:#0f7a40;color:#fff;font-weight:700;width:100%;margin-top:.75rem}
+footer{text-align:center;font-size:.85rem;color:var(--soft);padding:1rem;border-top:1px solid var(--line)}
+textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.6rem}
+.loan{border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}
+.stars{color:#b8892b}summary{cursor:pointer;margin-top:1rem}
+.brandbar{position:relative}#theme{position:absolute;right:.5rem;top:.5rem;background:transparent;color:#fff;border-color:#c9a24b;font-size:.8rem}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.55rem .8rem;text-align:center}
+a.btn.wa{display:block;background:#0f7a40;border-color:#0f7a40;color:#fff;font-weight:700;margin:.5rem 0}
+.link{overflow-wrap:anywhere;user-select:all;font-size:.85rem}
+.help h3{margin:1rem 0 .25rem}.help li{margin:.3rem 0}.help summary{margin:0;font-weight:700}
+.tabs{display:flex;gap:.4rem;margin:1rem 0;padding:.35rem;background:var(--card);border:1px solid var(--line);border-radius:1rem}
+.tabs button{flex:1;border:0;background:transparent;color:var(--ink);font-weight:700;min-height:2.9rem}
+.tabs button[aria-current]{background:#0b1f3a;color:#e9cd85;box-shadow:inset 0 -3px #c9a24b}
+.hint{background:var(--card);border-left:4px solid #c9a24b;border-radius:.6rem;padding:.7rem .9rem}
+.jump{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.3rem}.jump button{flex:none;font-size:.85rem;border-radius:2rem}
+button,a.btn{min-height:2.75rem}h2{scroll-margin-top:1rem}.counter{text-align:center}
+#toast{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;max-width:30rem;margin:auto;padding:.8rem 1rem;border-radius:.8rem;background:#0b1f3a;color:#fff;border:1px solid #c9a24b;text-align:center}
+#toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="brandbar"><button id="theme" type="button" aria-label="Switch between dark and light mode"></button><img src="data:image/webp;base64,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" alt="MASTER SHA GLOBAL logo" width="252" height="186"><strong>MASTER SHA GLOBAL</strong></header>
+<main id="app"><h1>Mukando</h1><p>Loading…</p></main>
+<div id="toast" role="status" hidden></div>
+<footer>© 2026 MASTER SHA GLOBAL. All rights reserved.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+let tab='rounds';try{if(localStorage.getItem('mk-tab')==='fushai')tab='fushai'}catch(e){}
+const G=()=>tab==='fushai'?s.fu:s;
+const blank=()=>({fu:{name:'',amount:'',freq:'monthly',start:new Date().toLocaleDateString('en-CA'),end:'',members:[]},name:'',amount:'',cur:'$',freq:'monthly',start:new Date().toLocaleDateString('en-CA'),members:[],started:false,round:0,paid:[],history:[]});
+let s=blank(),note='',asking=false,user=null,ready=false,recovery=false,loadErr=false,status='',locking=false,open=-1,queue=Promise.resolve(),clearing='';
+const db=window.supabase&&supabase.createClient('https://gblejoglmaesjjjdckum.supabase.co','sb_publishable_KOeb0_MAFm4sn_bsIKB0LQ_Y7qbxPBy');
+let loadSequence=0;
+async function load(){
+ const sequence=++loadSequence;
+ const activeUser=user;
+ if(!db||!activeUser){ready=true;render();return}
+ ready=false;loadErr=false;render();
+ try{
+  const request=db.from('mukando_groups').select('data').eq('owner_id',activeUser.id).maybeSingle();
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('Loading timed out. Check your internet connection and try again.')),12000));
+  const {data,error}=await Promise.race([request,timeout]);
+  if(sequence!==loadSequence||!user||user.id!==activeUser.id)return;
+  if(error)throw error;
+  const d=data&&data.data?data.data:{};
+  s=Object.assign(blank(),d);
+  if(d.type==='fushai'&&!d.fu){s.fu={name:s.name,amount:s.amount,freq:s.freq,start:s.start,end:s.end||'',members:[...s.members]};tab='fushai'}
+  loadErr=false;
+  loadExtra();
+ }catch(err){
+  if(sequence!==loadSequence)return;
+  console.error('Mukando load failed:',err);
+  loadErr=true;
+  note=err&&err.message&&err.message.includes('timed out')
+    ? 'Loading took too long. Check your connection and press Try again.'
+    : 'Could not load your records. Press Try again.';
+ }finally{
+  if(sequence===loadSequence&&user&&user.id===activeUser.id){ready=true;render()}
+ }
+}
+const app=document.getElementById('app');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>esc(s.cur)+(/[A-Za-z]$/.test(s.cur)?' ':'')+(Math.round(n*100)/100).toLocaleString('en',{maximumFractionDigits:2});
+function due(i){
+ const [y,m,d]=G().start.split('-').map(Number);let x;
+ if(G().freq==='monthly'){const last=new Date(y,m+i,0).getDate();x=new Date(y,m-1+i,Math.min(d,last))}
+ else x=new Date(y,m-1,d+i*(G().freq==='weekly'?7:14));
+ return x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+function save(){
+ const id=user.id,copy=JSON.parse(JSON.stringify(s));status='Saving…';render();
+ queue=queue.then(async()=>{
+  const {error}=await db.from('mukando_groups').upsert({owner_id:id,data:copy,updated_at:new Date().toISOString()});
+  if(error&&String(error.message).includes('MUKANDO_LOCKED')){status='';note='That change is locked while the cycle is running. Your saved records have been reloaded.';await load();return}
+  status=error?'Not saved. Check your connection, then make the change again.':'Saved';
+  const el=document.getElementById('status');if(el)el.textContent=status;
+ }).catch(()=>{status='Not saved. Check your connection, then make the change again.';const el=document.getElementById('status');if(el)el.textContent=status});
+}
+function details(){
+ if(isF())return fushaiDetails();
+ const cash=v=>money(v).replace(esc(s.cur),()=>s.cur),m=s.members,n=m.length;
+ const lines=['*MASTER SHA GLOBAL*','*'+(s.name||'Mukando')+'*','',
+  'Contribution: '+(s.amount?cash(s.amount):'not set')+' per person, '+s.freq,
+  'Pot each round: '+cash(s.amount*n),'First payout: '+(s.start?due(0):'not set'),
+  'Status: '+(!s.started?'Not started':s.round>=n?'Cycle complete':'Round '+(s.round+1)+' of '+n),'','*Members*'];
+ m.forEach((x,i)=>{const f=prof(x),bits=[];
+  if(s.start)bits.push('payout '+due(i));
+  if(f.wa)bits.push('WhatsApp +'+f.wa);
+  if(f.phone)bits.push('phone '+f.phone);
+  if(!s.started&&f.need)bits.push('needs money by '+f.need);
+  if(s.started&&i<s.round)bits.push('received '+cash(s.history[i]));
+  if(s.started&&s.round<n)bits.push(s.paid.includes(i)?'PAID this round':'OWES this round');
+  lines.push((i+1)+'. '+x+(bits.length?' - '+bits.join(', '):''))});
+ if(!n)lines.push('No members yet');
+ if(!extra){lines.push('','*Group pool*','Available: '+cash(balance()));
+  rows().filter(t=>t.kind==='loan').forEach(l=>lines.push('Loan to '+l.member+': '+cash(l.amount)+' at '+(+l.rate)+'% a month, total '+cash(l.total_due)+', left '+cash(l.total_due-repaid(l))+', due '+dueDay(l)))}
+ return lines.join('\n');
+}
+const SHOW='<label><input type="checkbox" data-show style="width:auto"> Show password</label>';
+const prof=m=>(s.profiles||{})[m]||{};
+const initials=m=>esc([...m].slice(0,2).join(''));
+const photo=m=>String(prof(m).photo||'').startsWith('data:image/')?esc(prof(m).photo):'';
+const av=(m,c='')=>photo(m)?`<img class="av ${c}" src="${photo(m)}" alt="">`:`<span class="av ${c}" aria-hidden="true">${initials(m)}</span>`;
+const btn=(a,i,text,label,off)=>`<button data-a="${a}" data-i="${i}" aria-label="${label}"${off?' disabled':''}>${text}</button>`;
+function panel(){
+ const m=G().members[open];if(m===undefined)return'';const f=prof(m);
+ return `<div class="panel" id="panel">${av(m,'big')}<h2 style="margin:.5rem">${esc(m)}</h2>
+ <label for="pic">Picture</label><input id="pic" type="file" accept="image/*">
+ <label for="mwa">WhatsApp number, </label><input id="mwa" type="tel" value="${esc(f.wa?'+'+f.wa:'')}">
+ <label for="phone">EcoCash, InnBucks or mobile money number</label><input id="phone" value="${esc(f.phone||'')}">
+ ${s.started||isF()?'':`<label for="need">Needs the money by (optional)</label><input id="need" type="date" value="${esc(f.need||'')}">`}
+ <p></p><button data-a="keepprof">Save profile</button> <button data-a="close">Close</button></div>`;
+}
+function readProfile(){
+ const m=G().members[open];s.profiles=s.profiles||{};
+ const f=s.profiles[m]=Object.assign({},s.profiles[m]);
+ f.phone=document.getElementById('phone').value.trim();
+ const w=document.getElementById('mwa').value;f.wa=waNum(w)||(w.trim()?f.wa||'':'');
+ const need=document.getElementById('need');if(need)f.need=need.value;
+ return f;
+}
+function addPhoto(file){
+ const f=readProfile(),img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const c=document.createElement('canvas'),side=Math.min(img.width,img.height);c.width=c.height=192;
+  c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,192,192);
+  f.photo=c.toDataURL('image/jpeg',.75);URL.revokeObjectURL(url);save()};
+ img.onerror=()=>{URL.revokeObjectURL(url);note='That file is not a picture this browser can read. Try a JPG or PNG.';render()};
+ img.src=url;
+}
+function rand(n){const a=new Uint32Array(1),max=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=max);return a[0]%n}
+const iso=i=>new Date(Date.parse(due(i))-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+/* Cycle: place deadline members, earliest deadline first, in a random free round that is early enough; draw the rest at random. */
+function makeCycle(){
+ const n=s.members.length,slots=Array(n).fill(null),free=()=>slots.map((x,i)=>x===null?i:-1).filter(i=>i>=0),late=[];
+ const mix=a=>{for(let j=a.length-1;j>0;j--){const k=rand(j+1);[a[j],a[k]]=[a[k],a[j]]}return a};
+ const all=mix([...s.members]);
+ for(const m of all.filter(m=>prof(m).need).sort((a,b)=>prof(a).need.localeCompare(prof(b).need))){
+  const ok=free().filter(i=>iso(i)<=prof(m).need);
+  if(ok.length)slots[ok[rand(ok.length)]]=m;else{slots[free()[0]]=m;late.push(m)}
+ }
+ for(const m of all.filter(m=>!prof(m).need))slots[free()[0]]=m;
+ s.members=slots;
+ note=late.length?'Cycle created. These dates could not be met: '+late.join(', ')+'.':'Cycle created. Check the order, then start.';
+}
+let authView='login',recoveryUsername='',recoveryQuestion='';
+function gate(){
+ let h='<h1>Mukando</h1>';
+ if(!db)h+='<p>Could not load the login service. Check your internet connection and reload.</p>';
+ else if(!user&&!ready)h+='<p>Loading…</p>';
+ else if(!user){
+  if(authView==='register') h+=`<p>Create a new Mukando account using a username only.</p>
+   <label for="username">Username</label><input id="username" autocomplete="username" maxlength="24" placeholder="Choose a username">
+   <label for="pw">Password (at least 8 characters)</label><input id="pw" type="password" autocomplete="new-password">${SHOW}
+   <label for="question">Security question</label><select id="question"><option value="">Choose a question</option><option>What was the name of your first school?</option><option>What is the name of a memorable teacher?</option><option>What was the name of your childhood friend?</option><option>What is a memorable place from your childhood?</option></select>
+   <label for="answer">Your answer (remember the exact spelling)</label><input id="answer" autocomplete="off">
+   <button class="main" data-u="register">Create account</button><p><button data-u="showlogin">Back to login</button></p>`;
+  else if(authView==='recover')h+=`<p>Recover your account using your security question.</p><label for="username">Username</label><input id="username" autocomplete="username" value="${esc(recoveryUsername)}"><button class="main" data-u="getquestion">Continue</button><p><button data-u="showlogin">Back to login</button></p>`;
+  else if(authView==='answer')h+=`<p>Username: <b>${esc(recoveryUsername)}</b></p><p>${esc(recoveryQuestion)}</p><label for="answer">Your answer</label><input id="answer" autocomplete="off"><label for="newpw">New password (at least 8 characters)</label><input id="newpw" type="password" autocomplete="new-password">${SHOW}<button class="main" data-u="recover">Reset password</button><p><button data-u="showlogin">Back to login</button></p>`;
+  else h+=`<p>Sign in using your username and password.</p><label for="username">Username</label><input id="username" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">${SHOW}<button class="main" data-u="login">Sign in</button><p><button data-u="showregister">Create account</button> <button data-u="showrecover">Forgot password?</button></p>`;
+ } else h+=loadErr?'<p>Could not load your records.</p><button data-u="retry">Try again</button> <button data-u="out">Sign out</button>':'<p>Loading…</p>';
+ app.innerHTML=h+`<p id="msg" role="status">${esc(note)}</p>`+(!user&&ready?helpBox():'');
+}
+async function auth(a){
+ const val=id=>(document.getElementById(id)||{}).value||'';
+ 
+ const username=val('username').trim();
+ try{
+  if(a==='out'){await queue;await db.auth.signOut();return}
+  if(a==='retry')return load();
+  if(a==='showlogin'){authView='login';render();return}
+  if(a==='showregister'){authView='register';render();return}
+  if(a==='showrecover'){authView='recover';recoveryUsername='';render();return}
+  if(a==='getquestion'){
+   if(!username)return say('Enter your username.');
+   say('Checking account…');
+   const r=await fetch('https://gblejoglmaesjjjdckum.supabase.co/functions/v1/mukando-username-auth',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_KOeb0_MAFm4sn_bsIKB0LQ_Y7qbxPBy'},body:JSON.stringify({action:'question',username})});
+   const d=await r.json();if(!r.ok) return say(d.error||'Account not found.');
+   recoveryUsername=username;recoveryQuestion=d.question;authView='answer';render();return;
+  }
+  if(a==='register'||a==='login'||a==='recover'){
+   if(!username && a!=='recover')return say('Enter a username.');
+   const payload=a==='register'?{action:'register',username,password:val('pw'),question:val('question'),answer:val('answer')}:a==='login'?{action:'login',username,password:val('pw')}:{action:'recover',username:recoveryUsername,answer:val('answer'),newPassword:val('newpw')};
+   say(a==='register'?'Creating account…':a==='login'?'Signing in…':'Verifying answer…');
+   const r=await fetch('https://gblejoglmaesjjjdckum.supabase.co/functions/v1/mukando-username-auth',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_KOeb0_MAFm4sn_bsIKB0LQ_Y7qbxPBy'},body:JSON.stringify(payload)});
+   const d=await r.json();if(!r.ok)return say(d.error||'Request failed.');
+   if(d.session){const {error}=await db.auth.setSession({access_token:d.session.access_token,refresh_token:d.session.refresh_token});if(error)return say(error.message);return}
+   if(a==='recover'){authView='login';note='Password reset. Sign in with your new password.';render();return}
+   return say(d.error||'Account created. Please sign in.');
+  }
+ }catch(err){say(err&&err.message?err.message:'A connection error occurred. Please try again.')}
+}
+/* Group pool, member loans and reviews: each is stored in its own Supabase table. */
+let pool=[],reviews=[],extra='loading',draft={},busy=false,sure='';
+const sum=a=>Math.round(a.reduce((t,x)=>t+x,0)*100)/100;
+const balance=()=>sum(rows().map(t=>t.kind==='deposit'||t.kind==='repay'?+t.amount:-t.amount));
+const repaid=l=>sum(pool.filter(t=>t.loan_id===l.id).map(t=>+t.amount));
+const day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const dueDay=l=>{const d=new Date(l.created_at),x=new Date(d.getFullYear(),d.getMonth()+l.months+1,0);x.setDate(Math.min(d.getDate(),x.getDate()));return day(x)};
+async function loadExtra(){
+ const id=user&&user.id;if(!id)return;
+ try{
+  const rows=[];
+  for(let from=0;;from+=1000){
+   const {data,error}=await db.from('mukando_pool_txns').select('*').eq('owner_id',id).order('id').range(from,from+999);
+   if(error)throw error;rows.push(...data);if(data.length<1000)break}
+  const r=await db.from('mukando_reviews').select('user_id,author,rating,comment,updated_at').order('updated_at',{ascending:false}).limit(50);
+  if(r.error)throw r.error;
+  const mine=await db.from('mukando_reviews').select('rating,comment').eq('user_id',id).maybeSingle();
+  if(mine.error)throw mine.error;
+  const inv=await db.from('mukando_invites').select('code').eq('owner_id',id).maybeSingle();
+  if(inv.error)throw inv.error;
+  const req=await db.from('mukando_join_requests').select('*').eq('owner_id',id).order('id');
+  if(req.error)throw req.error;
+  if(!user||user.id!==id)return;
+  invite=inv.data?inv.data.code:null;requests=req.data||[];
+  pool=rows;reviews=r.data;extra='';
+  if(mine.data){if(draft.rating===undefined)draft.rating=String(mine.data.rating);if(draft.comment===undefined)draft.comment=mine.data.comment}
+ }catch(err){if(!user||user.id!==id)return;console.error('Pool or reviews failed to load:',err);extra='error'}
+ if(ready)render();
+}
+async function change(request,done,clear){
+ if(busy)return;busy=true;
+ try{
+  await queue;
+  const {error}=await request();
+  if(error){const t=String(error.message);
+   note=t.includes('POOL_NOT_OPEN')?'That payment is not due yet.':t.includes('POOL_NOT_ENOUGH')?'The pool does not have enough money for that.':t.includes('POOL_OVERPAID')?'That is more than is still owed on this loan.':'Not saved. Check your connection and try again.';
+   say(note)}
+  else{clear.forEach(k=>delete draft[k]);await loadExtra();say(done)}
+ }catch(err){say('Not saved. Check your connection and try again.')}
+ finally{busy=false}
+}
+let toastTimer;
+function final(key,what){
+ if(sure===key){sure='';return true}
+ sure=key;say(what+' Tap the same button again to confirm. It can’t be changed afterwards.');return false}
+function say(t){note='';const el=document.getElementById('toast');el.textContent=t;el.hidden=!t;clearTimeout(toastTimer);if(t)toastTimer=setTimeout(()=>el.hidden=true,6000)}
+const field=(k,label,type='number',more='')=>`<label for="${k}">${label}</label><input id="${k}" data-d="${k}" type="${type}" ${type==='number'?'min="0.01" step="0.01" inputmode="decimal"':''} ${more} value="${esc(draft[k]||'')}">`;
+const pick=(k,label)=>`<label for="${k}">${label}</label><select id="${k}" data-d="${k}"><option value="">Choose a member</option>${G().members.map(m=>`<option${draft[k]===m?' selected':''}>${esc(m)}</option>`).join('')}</select>`;
+const xbtn=(x,text,id='')=>`<button data-x="${x}" data-id="${id}">${text}</button>`;
+function extraHtml(){
+ if(extra)return `<div class="card"><h2>Pool, loans and reviews</h2><p>${extra==='error'?'Could not load these records.':'Loading…'}</p>${extra==='error'?xbtn('retry','Try again'):''}</div>`;
+ const loans=rows().filter(t=>t.kind==='loan').reverse(),owed=sum(loans.map(l=>l.total_due-repaid(l)));
+ 
+ let h=`<div class="card"><h2>Group pool</h2><div class="hero"><span>Available in the pool</span><b>${money(balance())}</b><span>Owed to the pool: ${money(owed)}</span></div>
+ ${pick('pm','Member')}${field('pa','Amount')}<p></p>${xbtn('deposit','Add to pool')} ${xbtn('withdraw','Take from pool')}
+ <details id="hist"${draft.open?' open':''}><summary>All pool records (${pool.length})</summary>${[...pool].reverse().map(t=>`<div class="row"><span>${esc(t.member)}<br><small>${{deposit:'Added',withdraw:'Taken out',loan:'Loan given',repay:'Loan repayment'}[t.kind]}, ${day(t.created_at)}</small></span><b>${t.kind==='deposit'||t.kind==='repay'?'+':'−'}${money(t.amount)}</b></div>`).join('')||'<p>No records yet.</p>'}</details></div>
+`;
+ if(isF())h='';
+ h+=`<div class="card"><h2>Member loans</h2>
+ <label for="rate">Group interest rate (% per month)</label><input id="rate" data-f="rate" type="number" min="0" max="100" step="0.01" value="${esc(s.rate??'')}">
+ ${pick('lm','Borrower')}${field('la','Loan amount')}${field('ln','Months to repay','number','min="1" max="120" step="1"').replace('min="0.01" step="0.01" ','')}
+ <p><small>Simple interest for the full term. Each loan keeps the rate it was given at.</small></p>${xbtn('loan','Record loan')}`;
+ h+=loans.map(l=>{const paid=repaid(l),left=sum([+l.total_due,-paid]);
+  return `<div class="loan"><strong>${esc(l.member)}</strong> ${left>0?'<span>Open</span>':'<span class="paid">Repaid</span>'}
+  <p>${money(l.amount)} at ${+l.rate}% a month for ${l.months} month${l.months>1?'s':''}<br>Total due ${money(l.total_due)} by ${dueDay(l)}<br>Paid ${money(paid)}, left ${money(left)}<br><small>Given ${day(l.created_at)}</small></p>
+  ${pool.filter(t=>t.loan_id===l.id).map(t=>`<small>${day(t.created_at)}: repaid ${money(t.amount)}</small><br>`).join('')}
+  ${left>0?field('r'+l.id,'Repayment amount')+'<p></p>'+xbtn('repay','Record repayment',l.id):''}</div>`}).join('')||'<p>No loans yet.</p>';
+ const avg=reviews.length?(sum(reviews.map(r=>r.rating))/reviews.length).toFixed(1):'';
+ const stars=n=>`<span class="stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+ h+=`</div><div class="card"><h2>Reviews</h2>${avg?`<p><b>${avg}</b> out of 5, from the latest ${reviews.length}</p>`:''}
+ <label for="rating">Your rating</label><select id="rating" data-d="rating"><option value="">Choose stars</option>${[5,4,3,2,1].map(n=>`<option value="${n}"${draft.rating==n?' selected':''}>${n} star${n>1?'s':''}</option>`).join('')}</select>
+ <label for="comment">Your review (seen by all signed-in users)</label><textarea id="comment" data-d="comment" maxlength="500" rows="3">${esc(draft.comment||'')}</textarea><p></p>${xbtn('review','Save my review')}
+ ${reviews.map(r=>`<div class="loan"><strong>${esc(r.author)}</strong> ${stars(r.rating)}<p>${esc(r.comment)}</p><small>${day(r.updated_at)}</small>${r.user_id===user.id?' '+xbtn('unreview',sure==='rv'?'Tap again to delete':'Delete my review','rv'):''}</div>`).join('')||'<p>No reviews yet.</p>'}</div>`;
+ return h;
+}
+app.addEventListener('input',e=>{const k=e.target.dataset.d;if(k)draft[k]=e.target.value});
+app.addEventListener('toggle',e=>{if(e.target.id==='hist')draft.open=e.target.open;if(e.target.id==='help')draft.help=e.target.open},true);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;
+ const x=b.dataset.x,id=b.dataset.id,num=k=>Math.round((+draft[k]||0)*100)/100,add=row=>()=>db.from('mukando_pool_txns').insert({...row,...fundTag()});
+ if(shared()&&['deposit','loan','fpay','split'].includes(x))return say('This Fushai has been split. Start a new one first.');
+ if(x==='fpay'){const who=s.fu.members[+id],due_=owed(who);if(!(due_>0)||!final('fpay'+who+due_,'Record '+plain(due_)+' paid by '+who+'?'))return;return change(add({kind:'deposit',member:who,amount:due_}),'Contribution recorded for '+who+'.',[])}
+ if(x==='split'){if(!s.fu.end||today()<s.fu.end||openLoans().length||!(balance()>0))return;if(sure!=='split'){sure='split';render();return}sure='';
+  return change(()=>db.from('mukando_pool_txns').insert(shares().filter(v=>v.amount>0).map(v=>({kind:'withdraw',member:v.member,amount:v.amount,...fundTag()}))),'Money split.',[])}
+ if(x==='fnew'){if(sure!=='fnew'){sure='fnew';render();return}sure='';s.fuN=(s.fuN||0)+1;s.fu.start=today();s.fu.end='';save();return}
+ if(['mklink','rmlink','accept','decline'].includes(x))return inviteAction(x,id);
+ if(x==='retry'){extra='loading';render();loadExtra();return}
+ if(x==='deposit'||x==='withdraw'){if(!draft.pm||!(num('pa')>0))return say('Choose a member and enter an amount.');
+  if(isF()&&!(cents(num('pa'))<=cents(+s.fu.amount||0)*periods()-cents(given(draft.pm))))return say('You can only pay what is due. The next payment opens on its date.');
+  if(!final(x+draft.pm+num('pa'),(x==='withdraw'?'Take out ':'Record ')+plain(num('pa'))+' for '+draft.pm+'?'))return;
+  return change(add({kind:x,member:draft.pm,amount:num('pa')}),'Pool updated.',['pa'])}
+ if(x==='loan'){const n=+draft.ln,rate=+s.rate;
+  if(!draft.lm||!(num('la')>0)||!Number.isInteger(n)||n<1||n>120)return say('Choose a borrower, then enter the amount and whole months (1 to 120).');
+  if(s.rate===undefined||s.rate===''||!(rate>=0&&rate<=100))return say('Set the group interest rate first (0 to 100).');
+  if(!final('loan'+draft.lm+num('la')+'/'+n+'/'+rate,'Lend '+plain(num('la'))+' to '+draft.lm+'?'))return;
+  return change(add({kind:'loan',member:draft.lm,amount:num('la'),rate,months:n}),'Loan recorded.',['lm','la','ln'])}
+ if(x==='repay'){const l=pool.find(t=>t.id==id);if(!(num('r'+id)>0))return say('Enter the repayment amount.');
+  if(!final('repay'+id+'/'+num('r'+id),'Record '+plain(num('r'+id))+' repaid by '+l.member+'?'))return;
+  return change(add({kind:'repay',member:l.member,amount:num('r'+id),loan_id:l.id}),'Repayment recorded.',['r'+id])}
+ if(x==='review'){const rating=+draft.rating,comment=(draft.comment||'').trim();if(!rating||!comment)return say('Choose a rating and write a few words.');
+  const author=String((user.user_metadata||{}).username||'Member');
+  return change(()=>db.from('mukando_reviews').upsert({user_id:user.id,author,rating,comment,updated_at:new Date().toISOString()}),'Review saved.',[])}
+ if(x==='unreview'){if(sure!=='rv'){sure='rv';render();return}sure='';return change(()=>db.from('mukando_reviews').delete().eq('user_id',user.id),'Review deleted.',['rating','comment'])}
+});
+/* WhatsApp numbers, payment reminders, join link and theme. */
+const waNum=v=>{let n=String(v||'').replace(/\D/g,'').replace(/^00/,'');if(/^07\d{8}$/.test(n))n='263'+n.slice(1);return /^[1-9]\d{7,14}$/.test(n)?n:''};
+const waHelp='Enter a Zimbabwe number like 077 123 4567, or another number with its country code.';
+const waLink=(num,text)=>'https://wa.me/'+num+'?text='+encodeURIComponent(text);
+const plain=v=>money(v).replace(esc(s.cur),()=>s.cur);
+const noWa=()=>s.members.filter(m=>!waNum(prof(m).wa));
+let reminded=new Set(),invite=null,requests=[];
+const joinCode=new URLSearchParams(location.search).get('join');
+const joinUrl=()=>location.origin+location.pathname+'?join='+invite;
+function remindHtml(){
+ if(!s.started||s.round>=s.members.length||!isOpen())return'';
+ const owing=s.members.filter((m,i)=>!s.paid.includes(i)),key=m=>s.round+':'+m;
+ const link=(m,text,cls='')=>`<a class="btn ${cls}" target="_blank" rel="noopener" data-r="${esc(key(m))}" href="${esc(waLink(waNum(prof(m).wa),'Hello '+m+', a reminder from '+(s.name||'Mukando')+' (MASTER SHA GLOBAL): your contribution of '+plain(s.amount)+' for round '+(s.round+1)+' is not yet recorded. The payout date is '+due(s.round)+'. Please pay and let us know. Thank you.'))}">${esc(text)}</a>`;
+ const next=owing.find(m=>waNum(prof(m).wa)&&!reminded.has(key(m)));
+ return `<div class="card"><h2>Remind members who have not paid</h2>${owing.length?`<p>${owing.length} still to pay. WhatsApp opens with the message ready; tap Send there.</p>
+ ${next?link(next,'Remind next: '+next,'wa'):''}${owing.map(m=>`<div class="row"><span>${esc(m)}</span>${waNum(prof(m).wa)?link(m,reminded.has(key(m))?'Open again':'Remind')+smsLink(waNum(prof(m).wa),'Reminder from '+(s.name||'Mukando')+': please pay '+plain(s.amount)+' for round '+(s.round+1)+'.'):btn('prof',s.members.indexOf(m),'Add number','Add WhatsApp number for '+esc(m))}</div>`).join('')}`:'<p>Everyone has paid this round.</p>'}</div>`;
+}
+function inviteHtml(){
+ if(extra)return'';
+ const web=location.protocol.startsWith('http');
+ return `<div class="card"><h2>Invite members</h2>${!web?'<p>The join link works once this app is on a website (an https address). A file opened from your phone or computer cannot be shared as a link.</p>':!invite?'<p>Create a link that lets people send you their name and WhatsApp number.</p>'+xbtn('mklink','Create join link'):`<p class="link">${esc(joinUrl())}</p><a class="btn wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+encodeURIComponent('Join '+(s.name||'our Mukando')+' on MASTER SHA GLOBAL: '+joinUrl()))}">Share link on WhatsApp</a><p>${xbtn('rmlink',sure==='link'?'Tap again to turn off':'Turn off this link')}</p>`}
+ <h3>Join requests (${requests.length})</h3>${requests.map(r=>`<div class="row"><span>${esc(r.name)}<br><small>+${esc(r.wa)}</small></span>${!isF()&&s.started?'':xbtn('accept','Add',r.id)}${xbtn('decline','Decline',r.id)}</div>`).join('')}
+ ${!isF()&&s.started&&requests.length?'<p><small>New members can be added after this cycle ends.</small></p>':''}${xbtn('retry','Check for new requests')}</div>`;
+}
+async function inviteAction(x,id){
+ if(x==='mklink')return change(()=>db.from('mukando_invites').insert({owner_id:user.id}),'Join link created.',[]);
+ if(x==='rmlink'){if(sure!=='link'){sure='link';render();return}sure='';return change(()=>db.from('mukando_invites').delete().eq('owner_id',user.id),'Join link turned off.',[])}
+ const r=requests.find(q=>q.id==id);if(!r)return;
+ if(x==='accept'){
+  if(busy||(!isF()&&s.started))return;
+  const list=G().members;
+  s.profiles=s.profiles||{};
+  let name=list.find(m=>m.toLowerCase()===r.name.toLowerCase());
+  if(name&&waNum(prof(name).wa)&&waNum(prof(name).wa)!==r.wa){name=r.name+' ('+r.wa.slice(-4)+')'}
+  if(!list.includes(name)){name=name||r.name;list.push(name)}
+  s.profiles[name]=Object.assign({},s.profiles[name],{wa:r.wa});
+  save();await queue;if(status!=='Saved')return;
+ }
+ return change(()=>db.from('mukando_join_requests').delete().eq('id',id),x==='accept'?'Member added.':'Request declined.',[]);
+}
+function joinPage(){
+ app.innerHTML='<h1>Join a Mukando</h1><div class="card"><p id="jt">Checking the link…</p></div>';
+ const box=app.querySelector('.card');
+ if(!db){box.innerHTML='<p>Could not connect. Check your internet and reload.</p>';return}
+ db.rpc('mukando_invite_info',{p_code:joinCode}).then(({data,error})=>{
+  if(error||!data){box.innerHTML=`<p>${error?'Could not check the link. Reload to try again.':'This join link is no longer active. Ask your group organiser for a new one.'}</p>`;return}
+  box.innerHTML=`<h2>${esc(data)}</h2><label for="jn">Your name</label><input id="jn" maxlength="40" autocomplete="name"><label for="jw">Your WhatsApp number, </label><input id="jw" type="tel" autocomplete="tel" placeholder="077 123 4567"><p><small>The organiser will see your name and number, and may send you payment reminders.</small></p><button class="main" id="js">Ask to join</button><p id="msg" role="status"></p>`;
+  const b=document.getElementById('js');
+  b.onclick=async()=>{const name=document.getElementById('jn').value.trim(),wa=waNum(document.getElementById('jw').value);
+   if(!name)return say('Enter your name.');if(!wa)return say(waHelp);
+   b.disabled=true;say('Sending…');
+   const r=await db.rpc('mukando_join',{p_code:joinCode,p_name:name,p_wa:wa});
+   if(r.error){b.disabled=false;return say(r.error.message.includes('JOIN_BAD_LINK')?'This link is no longer active.':'Could not send your request. Try again later.')}
+   box.innerHTML='<p>Request sent. The organiser will add you to the group.</p>'};
+ });
+}
+const themeBtn=document.getElementById('theme');
+const isDark=()=>(document.documentElement.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
+const themeLabel=()=>themeBtn.textContent=isDark()?'☀ Light':'☾ Dark';
+themeBtn.onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mk-theme',t)}catch(e){}themeLabel()};
+themeLabel();
+document.querySelector('link[rel=icon]').href=document.querySelector('.brandbar img').src;
+app.addEventListener('click',e=>{const a=e.target.closest('[data-r]');if(a){reminded.add(a.dataset.r);setTimeout(render,400)}});
+const helpBox=()=>`<details class="card help" id="help"${draft.help?' open':''}><summary>Help: how to use this app</summary><p>A Mukando is a savings circle: every member pays in each round, and one member takes the pot. The organiser runs the app. Members don’t need an account.</p><h3>For members</h3><ol><li>Open the join link your organiser sent you on WhatsApp.</li><li>Enter your name and WhatsApp number (077… works for Zimbabwe).</li><li>Tap <b>Ask to join</b>. You are in once the organiser adds you.</li></ol><p>The organiser can see your name and number, and may send you payment reminders.</p><h3>Account</h3><ol><li>Tap <b>Create account</b>. Choose a username, a password of at least 8 characters and a security question.</li><li>Remember the exact spelling of your answer for <b>Forgot password?</b></li><li>Sign out when you finish on a shared phone.</li></ol><h3>Set up your group</h3><ol><li>Fill in <b>Group details</b>.</li><li>Add each member with a WhatsApp number.</li><li>Use <b>Profile</b> for a picture, payment number or the date a member needs the money.</li><li>Arrange the order with the arrows, <b>Create the cycle</b>, or reverse the previous cycle’s order.</li><li>Tap <b>Start the mukando</b> and confirm.</li></ol><p>After you start, the amount, dates, members and order are locked until everyone has been paid.</p><h3>Invite members</h3><ol><li>Tap <b>Create join link</b>, then <b>Share link on WhatsApp</b>.</li><li>Tap <b>Check for new requests</b>, then <b>Add</b> or <b>Decline</b>.</li></ol><p>The link needs the app to be on an https website. New members can’t be added during a running cycle.</p><h3>Each round</h3><ol><li>Tick each member as they pay.</li><li>Tap <b>Remind</b> or <b>Remind next</b> for those who haven’t, then tap Send in WhatsApp.</li><li>When everyone has paid, tap <b>Record payout</b>. Payments and payouts are final, so check before you confirm.</li></ol><h3>Finish a cycle</h3><ol><li>Under <b>Start the next cycle</b>, keep the members, reverse their order, or choose new ones.</li><li>Tap again to confirm. The finished cycle stays under <b>Past cycles</b> permanently.</li></ol><h3>Payment dates and notifications</h3><ul><li>Each payment opens on its due date, so members can’t pay ahead.</li><li>Send reminders by WhatsApp or SMS, or message the whole group.</li><li>Add the payment dates to your phone calendar to get alerts.</li><li>Zimbabwe numbers can be typed as 077 123 4567.</li></ul><h3>Group pool and loans</h3><ol><li>Choose a member and amount, then <b>Add to pool</b> or <b>Take from pool</b>.</li><li>For a loan, set the group interest rate, borrower, amount and months, then <b>Record loan</b>.</li><li>Enter money returned under that loan and tap <b>Record repayment</b>.</li></ol><p>Interest is simple for the full term: 50 at 10% a month for 2 months means 60 is due. You can’t lend more than the pool holds.</p><h3>Details and reviews</h3><ol><li><b>Send all details on WhatsApp</b> includes members’ phone numbers, so choose the recipient carefully.</li><li>Under <b>Reviews</b>, choose stars, write a few words and save.</li></ol><h3>Fushai: save and split</h3><ol><li>Open the <b>Fushai</b> tab. It has its own members and settings, and counts each cycle.</li><li>Set the contribution, how often, the first date and the split date, then add members.</li><li>Tap <b>Pay</b> beside a member and confirm, or record a different amount. A cycle is complete when every member has paid.</li><li>Lend from the balance under <b>Member loans</b>.</li><li>On the split date, once all loans are repaid, tap <b>Split the money</b> and confirm.</li></ol><p>Each share is in proportion to what the member contributed, including loan interest earned.</p><h3>If something goes wrong</h3><ul><li>Records don’t load: check your internet and tap <b>Try again</b>.</li><li>Not saved: reconnect and make the change again.</li><li>Start is greyed out: add at least 2 members with WhatsApp numbers, a contribution and a first payout date.</li><li>Join link doesn’t work: ask the organiser for a new one.</li></ul><p><small>Every payment, loan and repayment is final once confirmed.</small></p><footer class="credit">Developed by: Athol Ewan Shamu<br>CEO: MASTER SHA GLOBAL</footer></details>`;
+/* Fushai: everyone saves into one fund, then it is split on a set date. */
+const isF=()=>tab==='fushai';
+const rows=()=>pool.filter(t=>isF()?t.fund==='fushai'&&t.cycle===(s.fuN||0):t.fund!=='fushai');
+const fundTag=()=>isF()?{fund:'fushai',cycle:s.fuN||0}:{fund:'pool',cycle:0};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const shared=()=>isF()&&rows().some(t=>t.kind==='withdraw');
+const given=m=>sum(rows().filter(t=>t.kind==='deposit'&&(m===undefined||t.member===m)).map(t=>+t.amount));
+function periods(){let c=0;if(s.fu.start&&s.fu.amount>0)while(c<600&&iso(c)<=today()&&(!s.fu.end||iso(c)<=s.fu.end))c++;return c}
+const behind=m=>Math.max(0,sum([periods()*(+s.fu.amount||0),-given(m)]));
+const openLoans=()=>rows().filter(l=>l.kind==='loan'&&l.total_due-repaid(l)>0.001);
+/* Each share is in proportion to what the member put in; leftover cents go to the largest saver. */
+function shares(){
+ const total=given(),cents=Math.round(balance()*100);
+ const list=[...new Set(rows().filter(t=>t.kind==='deposit').map(t=>t.member))].map(m=>({m,put:given(m)})).sort((a,b)=>b.put-a.put);
+ list.forEach(x=>x.c=Math.floor(cents*Math.round(x.put*100)/Math.round(total*100)));
+ if(list.length)list[0].c+=cents-list.reduce((t,x)=>t+x.c,0);
+ return list.map(x=>({member:x.m,put:x.put,amount:x.c/100}));
+}
+const pastSplits=()=>{const c={};pool.filter(t=>t.fund==='fushai'&&t.kind==='withdraw').forEach(t=>c[t.cycle]=sum([c[t.cycle]||0,+t.amount]));return Object.keys(c).sort((a,b)=>a-b).map(k=>({key:+k,total:c[k]}))};
+const cents=v=>Math.round(v*100);
+const cycles=()=>{const a=cents(+s.fu.amount||0),m=s.fu.members;return a&&m.length?Math.min(...m.map(x=>Math.floor(cents(given(x))/a))):0};
+const owed=m=>{const a=cents(+s.fu.amount||0),g=cents(given(m));return a&&g<a*periods()?(a*(Math.floor(g/a)+1)-g)/100:0};
+function counterText(){
+ if(!(s.fu.amount>0)||!s.fu.members.length)return'<b>Cycle 1</b> · set the amount and add members';
+ const done=cycles(),a=cents(+s.fu.amount),paid=s.fu.members.filter(m=>cents(given(m))>=a*(done+1)).length;
+ return `<b>Cycle ${done+1}</b> · ${paid} of ${s.fu.members.length} paid<br><small>Cycles completed: ${done}${periods()<=done&&(!s.fu.end||iso(done)<=s.fu.end)?' · next payment opens '+niceIso(iso(done)):''}</small>`;
+}
+function pastCycles(){const c=pastSplits();return c.length?`<p><small>${c.map((x,i)=>'Split '+(i+1)+': '+money(x.total)+' shared').join('<br>')}</small></p>`:''}
+function fushaiHtml(){
+ const n=s.fu.members.length,done=shared(),due_=s.fu.end&&today()>=s.fu.end,owing=openLoans();
+ let h=`<div class="card"><h2>Group details</h2>
+ <label for="name">Group name</label><input id="name" data-f="name" value="${esc(s.fu.name)}">
+ <label for="amount">Contribution per person, each period</label><input id="amount" data-f="amount" type="number" min="0.01" step="0.01" value="${esc(s.fu.amount)}"${!extra&&s.fu.amount>0&&given()?' disabled':''}>
+ ${s.started?'':`<label for="cur">Currency symbol</label><input id="cur" data-f="cur" value="${esc(s.cur)}" maxlength="5" list="curs"><datalist id="curs"><option value="$">US dollar</option><option value="ZiG">Zimbabwe Gold</option><option value="R">Rand</option></datalist>`}
+ <label for="freq">How often</label><select id="freq" data-f="freq"${!extra&&given()?' disabled':''}>${['weekly','fortnightly','monthly'].map(f=>`<option${f===s.fu.freq?' selected':''}>${f}</option>`).join('')}</select>
+ <label for="start">First contribution date</label><input id="start" data-f="start" type="date"${!extra&&given()?' disabled':''} value="${esc(s.fu.start)}">
+ <label for="end">Date to split the money</label><input id="end" data-f="end" type="date" value="${esc(s.fu.end||'')}"></div>
+ <div class="card"><h2>Members</h2>${s.fu.members.map((m,i)=>`<div class="row">${av(m)}<span>${esc(m)}</span>${btn('prof',i,'Profile','Profile of '+esc(m))}${btn('del',i,'Remove','Remove '+esc(m))}</div>`).join('')}
+ <label for="new">New member’s name</label><input id="new" data-d="nn" value="${esc(draft.nn||'')}"><label for="newwa">Their WhatsApp number, </label><input id="newwa" data-d="nw" type="tel" placeholder="077 123 4567" value="${esc(draft.nw||'')}"><p></p>${btn('add',0,'Add member','Add member')}${panel()}</div>`;
+ if(extra)return h;
+ h+=`<div class="card"><h2>Fushai balance</h2><p class="counter">${counterText()}</p><div class="hero"><span>Total contributed</span><b>${money(given())}</b><span>Available now: ${money(balance())}</span><span>Out on loan, with interest: ${money(sum(owing.map(l=>l.total_due-repaid(l))))}</span></div>`;
+ if(done)h+=`<p><b>The money has been split.</b></p>${rows().filter(t=>t.kind==='withdraw').map(t=>`<div class="row"><span>${esc(t.member)}</span><b>${money(t.amount)}</b></div>`).join('')}<p></p>${xbtn('fnew',sure==='fnew'?'Tap again to start':'Start a new Fushai')}`;
+ else{
+  h+=s.fu.members.map((m,i)=>`<div class="row"><span>${esc(m)}<br><small>Contributed ${money(given(m))}${behind(m)?', behind '+money(behind(m)):''}</small></span>${s.fu.amount>0?(owed(m)?xbtn('fpay','Pay '+money(owed(m)),i):'<span class="paid" style="flex:0;white-space:nowrap">'+(periods()?'Paid ✓':'Not open yet')+'</span>'):''}</div>`).join('')||'<p>Add members first.</p>';
+  h+=`<h3>Record a different amount</h3>${pick('pm','Member')}${field('pa','Amount')}<p></p>${xbtn('deposit','Record contribution')}`;
+  if(given()){
+   h+=`<h3>Split ${s.fu.end?'on '+day(s.fu.end):'date not set'}</h3>${shares().map(x=>`<div class="row"><span>${esc(x.member)}</span><b>${money(x.amount)}</b></div>`).join('')}<p><small>Shares of the money available now, in proportion to what each member contributed. Loan interest is included once repaid.</small></p>`;
+   h+=!due_?'<p>You can split the money once the split date arrives.</p>':owing.length?'<p>All loans must be repaid before the split.</p>':xbtn('split',sure==='split'?'Tap again to confirm the split':'Split the money');
+  }
+ }
+ h+=pastCycles();
+ const hist=rows();
+ h+=`<details id="hist"${draft.open?' open':''}><summary>All Fushai records (${hist.length})</summary>${[...hist].reverse().map(t=>`<div class="row"><span>${esc(t.member)}<br><small>${{deposit:'Contributed',withdraw:'Share paid out',loan:'Loan given',repay:'Loan repayment'}[t.kind]}, ${day(t.created_at)}</small></span><b>${money(t.amount)}</b></div>`).join('')||'<p>No records yet.</p>'}</details></div>`;
+ const b=s.fu.members.filter(m=>behind(m));
+ if(!done&&b.length)h+=`<div class="card"><h2>Remind members who are behind</h2>${b.map(m=>`<div class="row"><span>${esc(m)}</span>${waNum(prof(m).wa)?`<a class="btn" target="_blank" rel="noopener" href="${esc(waLink(waNum(prof(m).wa),'Hello '+m+', a reminder from '+(s.fu.name||'Fushai')+' (MASTER SHA GLOBAL): you are behind by '+plain(behind(m))+' on your contributions. Please pay and let us know. Thank you.'))}">Remind</a>${smsLink(waNum(prof(m).wa),'Reminder from '+(s.fu.name||'Fushai')+': you are behind by '+plain(behind(m))+'.')}`:'<small>Add a number in Profile</small>'}</div>`).join('')}</div>`;
+ return h;
+}
+function fushaiDetails(){
+ const lines=['*MASTER SHA GLOBAL*','*'+(s.fu.name||'Fushai')+'* (Fushai)','','Contribution: '+(s.fu.amount?plain(s.fu.amount):'not set')+' per person, '+s.fu.freq,'Split date: '+(s.fu.end?day(s.fu.end):'not set')];
+ if(extra)return lines.join('\n');
+ lines.push('Total contributed: '+plain(given()),'Available: '+plain(balance()),'','*Members*');
+ s.fu.members.forEach(m=>lines.push(m+(prof(m).wa?' (+'+prof(m).wa+')':'')+': contributed '+plain(given(m))+(!shared()&&behind(m)?', behind '+plain(behind(m)):'')));
+ rows().filter(t=>t.kind==='loan').forEach(l=>lines.push('Loan to '+l.member+': '+plain(l.amount)+', total '+plain(l.total_due)+', left '+plain(l.total_due-repaid(l))+', due '+dueDay(l)));
+ rows().filter(t=>t.kind==='withdraw').forEach(t=>lines.push('Share to '+t.member+': '+plain(t.amount)));
+ return lines.join('\n');
+}
+function tabsHtml(){return `<nav class="tabs" aria-label="Type of Mukando">${[['rounds','Rotating'],['fushai','Fushai']].map(([k,t])=>`<button data-tab="${k}"${tab===k?' aria-current="page"':''}>${t}</button>`).join('')}</nav>`}
+function hintHtml(){
+ const g=G();let t;
+ if(isF())t=!g.members.length?'Add your members below.':!(g.amount>0)?'Set the contribution amount.':!g.end?'Choose the date to split the money.':shared()?'This cycle is split. Start a new Fushai when you are ready.':today()>=g.end?'The split date has arrived. Collect any loans, then split the money.':'Tap “Paid” when a member contributes.';
+ else t=!s.started?(s.members.length<2?'Add at least 2 members below.':!(s.amount>0)?'Set the contribution amount.':noWa().length?'Add the missing WhatsApp numbers.':'Check the order, then tap “Start the mukando”.'):s.round>=s.members.length?'Cycle complete. Choose how to start the next one.':!isOpen()?'Payments open on '+due(s.round)+'.':s.paid.length<s.members.length?'Mark each member as they pay.':'Everyone has paid. Record the payout.';
+ const links=['Members',isF()?'Fushai balance':s.started?'Payout schedule':'Group details','Member loans','Invite members','Reviews'];
+ return `<p class="hint"><b>Next step:</b> ${t}</p><div class="jump">${links.map(x=>`<button data-j="${x}">${x}</button>`).join('')}</div>`;
+}
+app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');
+ if(t){tab=t.dataset.tab;try{localStorage.setItem('mk-tab',tab)}catch(x){}draft={help:draft.help};sure='';clearing='';open=-1;locking=false;asking=false;say('');render();return}
+ const j=e.target.closest('[data-j]');
+ if(j){const h=[...app.querySelectorAll('h2')].find(x=>x.textContent.startsWith(j.dataset.j));if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+/* Payment dates, permanent history and notifications. */
+const niceIso=d=>day(d+'T12:00:00');
+const isOpen=()=>today()>=iso(s.round);
+function historyHtml(){
+ const list=s.archive||[];if(isF()||!list.length)return'';
+ return `<div class="card"><h2>Past cycles</h2><p><small>Permanent records. They can’t be edited or deleted.</small></p>${list.map((c,i)=>`<details><summary>Cycle ${i+1}, closed ${niceIso(c.ended)}</summary>${c.members.map((m,j)=>`<div class="row"><span>${esc(m)}</span><b>${esc(c.cur)} ${+c.history[j]||0}</b></div>`).join('')}</details>`).join('')}</div>`;
+}
+function groupMessage(){
+ const g=G();
+ if(isF())return `${g.name||'Fushai'}: payments for cycle ${cycles()+1} are ${periods()>cycles()?'open':'due on '+niceIso(iso(cycles()))}. Each member pays ${plain(g.amount)}. Please pay and send your confirmation. MASTER SHA GLOBAL`;
+ return `${s.name||'Mukando'}: round ${s.round+1} of ${s.members.length}. Each member pays ${plain(s.amount)} ${isOpen()?'now':'from '+due(s.round)}. ${s.members[s.round]} receives the pot. MASTER SHA GLOBAL`;
+}
+function notifyHtml(){
+ const g=G(),active=isF()?g.amount>0&&g.members.length&&!shared():s.started&&s.round<s.members.length;
+ if(!active)return'';
+ return `<div class="card"><h2>Notifications</h2><a class="btn wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+encodeURIComponent(groupMessage()))}">Message the group on WhatsApp</a>
+ <button data-n="cal">Add payment dates to my phone calendar</button><p><small>Your calendar then alerts you on each payment date, even when this app is closed.</small></p></div>`;
+}
+function calendarFile(){
+ const g=G(),dates=[],stamp=d=>d.replace(/-/g,'');
+ if(isF()){for(let i=cycles();i<600&&dates.length<24;i++){const d=iso(i);if(g.end&&d>g.end)break;if(d>=today())dates.push(d)}}
+ else for(let i=s.round;i<s.members.length;i++)if(iso(i)>=today())dates.push(iso(i));
+ if(!dates.length)return say('There are no upcoming payment dates.');
+ const title=((g.name||(isF()?'Fushai':'Mukando'))+' payment due').replace(/[\\;,\n]/g,' ');
+ const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MASTER SHA GLOBAL//Mukando//EN',...dates.flatMap(d=>['BEGIN:VEVENT','UID:'+stamp(d)+'-'+(isF()?'fushai':'mukando')+'@mastershaglobal','DTSTAMP:'+stamp(today())+'T000000Z','DTSTART:'+stamp(d)+'T090000','DURATION:PT30M','SUMMARY:'+title,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:PT0M','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download='payment-dates.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ say('Calendar file downloaded. Open it to add the dates.');
+}
+const smsLink=(num,text)=>`<a class="btn" href="${esc('sms:+'+num+'?body='+encodeURIComponent(text))}">SMS</a>`;
+app.addEventListener('click',e=>{if(e.target.closest('[data-n=cal]'))calendarFile()});
+function render(){
+ if(joinCode)return;
+ if(!db||!user||!ready||recovery||loadErr){gate();note='';return}
+ const n=s.members.length,done=s.started&&s.round>=n,pot=s.amount*n;
+ let h=`<h1>${esc(G().name)||(isF()?'Fushai':'Mukando')}</h1>`;
+ const uname=String((user.user_metadata||{}).username||'Member');
+ h+=`<div class="who"><i aria-hidden="true">${esc([...uname][0].toUpperCase())}</i><div><small>Welcome back</small><strong>${esc(uname)}</strong></div><button data-u="out">Sign out</button></div><span id="status" role="status">${status}</span>`+helpBox()+tabsHtml()+hintHtml();
+ if(isF())h+=fushaiHtml();
+ else if(!s.started){
+  h+=`<div class="card"><h2>Group details</h2><p>Everyone puts in, one person takes the pot, then the next.</p>
+  <label for="name">Group name</label><input id="name" data-f="name" value="${esc(s.name)}">
+  <label for="amount">Contribution per person, each round</label><input id="amount" data-f="amount" type="number" min="0.01" step="0.01" value="${esc(s.amount)}">
+  <label for="cur">Currency symbol</label><input id="cur" data-f="cur" value="${esc(s.cur)}" maxlength="5" list="curs"><datalist id="curs"><option value="$">US dollar</option><option value="ZiG">Zimbabwe Gold</option><option value="R">Rand</option></datalist>
+  <label for="freq">How often</label><select id="freq" data-f="freq">${['weekly','fortnightly','monthly'].map(f=>`<option${f===s.freq?' selected':''}>${f}</option>`).join('')}</select>
+  <label for="start">First payout date</label><input id="start" data-f="start" type="date" value="${esc(s.start)}">
+  </div><div class="card"><h2>Members, in payout order</h2>
+  ${s.members.map((m,i)=>`<div class="row">${av(m)}<span>${i+1}. ${esc(m)}</span>${btn('prof',i,'Profile','Profile of '+esc(m))}${btn('up',i,'↑','Move '+esc(m)+' earlier',!i)}${btn('del',i,'Remove','Remove '+esc(m))}</div>`).join('')}
+  <label for="new">New member’s name</label><input id="new" data-d="nn" value="${esc(draft.nn||'')}"><label for="newwa">Their WhatsApp number, </label><input id="newwa" data-d="nw" type="tel" placeholder="077 123 4567" value="${esc(draft.nw||'')}"><p></p>${btn('add',0,'Add member','Add member')}
+  ${noWa().length?`<p><small>Add a WhatsApp number (in Profile) for: ${esc(noWa().join(', '))}</small></p>`:''}
+  <p></p>${(s.prevOrder||[]).length&&n>1?btn('revprev',0,'Use previous order, reversed','Use previous order, reversed')+'<p></p>':''}${btn('mix',0,'Create the cycle','Create the cycle',n<2||!s.start)}
+  <p>Creates a random order. Members with a “needs the money by” date in their profile get a turn in time where possible.</p>${panel()}
+  <button class="main" data-a="go" ${n>1&&s.amount>0&&s.start&&!noWa().length?'':'disabled'}>${locking?'Yes, lock and start':'Start the mukando'}</button>
+  ${locking?`<p>Check carefully: ${money(s.amount)} each, ${s.freq}, ${n} members. These and the payout order cannot be changed until the cycle ends.</p>`+btn('unlock',0,'Go back','Go back'):''}
+  <p>Add at least 2 members, each with a WhatsApp number, and a contribution to start. The amount, dates, members and order are locked once you start.</p></div>`;
+ }else{
+  const count=s.paid.length;
+  h+=`<p>${money(s.amount)} each, ${s.freq}</p>`;
+  const who=s.members[s.round];
+  h+=done?'<div class="hero"><strong>Cycle complete</strong>Everyone has received</div>':`<div class="hero"><span>Being paid now</span>${av(who,'big')}<strong>${esc(who)}</strong><b>${money(pot)}</b><span>${due(s.round)}</span><span>${esc(prof(who).phone||'')}</span></div>`;
+  if(s.round<n-1)h+=`<h2>Next in line</h2><div class="queue">${s.members.slice(s.round+1).map((m,j)=>`<div>${av(m)}<br>${esc(m)}<small>${due(s.round+1+j)}</small></div>`).join('')}</div>`;
+  h+=`<div id="ring">${s.members.map((m,i)=>{const a=i/n*2*Math.PI-Math.PI/2;return `<i class="${i<s.round?'done':i===s.round?'now':''}" style="left:${50+43*Math.cos(a)}%;top:${50+43*Math.sin(a)}%" title="${esc(m)}">${photo(m)?`<img src="${photo(m)}" alt="">`:initials(m)}</i>`}).join('')}<div id="pot"><b>${Math.min(s.round,n)} of ${n}</b>paid out</div></div>`;
+  if(!done){
+   h+=`<h2>Round ${s.round+1} of ${n}</h2><p>${count} of ${n} paid, ${money(count*s.amount)} collected</p>
+   ${s.members.map((m,i)=>`<div class="row"><span>${esc(m)}</span>${s.paid.includes(i)?'<span class="paid" style="flex:0;white-space:nowrap">Paid ✓</span>':btn('mark',i,clearing==='mark'+i?'Confirm paid':'Mark paid',(clearing==='mark'+i?'Confirm paid: ':'Mark paid: ')+esc(m),!isOpen())}</div>`).join('')}
+   <p><small>${isOpen()?'':'<b>Payments for this round open on '+due(s.round)+'.</b> '}Payments and payouts are final. They can’t be edited or undone.</small></p><p><a class="btn" href="tel:*151%23">Open EcoCash (*151#)</a></p>
+   <button class="main" data-a="pay" ${count===n?'':'disabled'}>${clearing==='pay'?'Tap again: payout can’t be undone':'Record payout to '+esc(s.members[s.round])}</button>`;
+  }else h+=`<div class="card"><h2>Start the next cycle</h2><p>This cycle is saved under Past cycles, where it stays permanently.</p>
+   <button class="main" data-a="again">${clearing==='again'?'Yes, start new cycle':'New cycle, same members'}</button><p></p>${btn('rev',0,clearing==='rev'?'Yes, start in reverse order':'New cycle, reverse the order',clearing==='rev'?'Yes, start in reverse order':'New cycle, reverse the order')}<p></p>${btn('fresh',0,clearing==='fresh'?'Yes, start with new members':'New cycle, new members',clearing==='fresh'?'Yes, start with new members':'New cycle, new members')}
+   ${clearing?btn('noclear',0,'Go back','Go back'):''}</div>`;
+  h+=`<h2>Payout schedule</h2>${s.members.map((m,i)=>`<div class="row">${av(m)}<span>${esc(m)}</span>${btn('prof',i,'Profile','Profile of '+esc(m))}${i<s.round?`<span class="paid" style="text-align:right">Received ${money(s.history[i])}</span>`:`<span style="text-align:right">${due(i)}</span>`}</div>`).join('')}
+  ${panel()}<p></p>${btn('copy',0,'Copy update for WhatsApp','Copy update')}`;
+ }
+ h+=(isF()?'':remindHtml())+inviteHtml()+notifyHtml()+historyHtml()+extraHtml();
+ h+=`<div class="card"><h2>Send details to WhatsApp</h2><label for="wa">WhatsApp number, </label><input id="wa" data-f="wa" type="tel" inputmode="tel" placeholder="077 123 4567" value="${esc(s.wa||'')}"><button class="wa" data-a="send">Send all details on WhatsApp</button></div>`;
+ const focused=document.activeElement&&document.activeElement.id;
+ app.innerHTML=h;if(note)say(note);
+ if(focused){const el=document.getElementById(focused);if(el)el.focus({preventScroll:true})}
+}
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset.f||t.id==='pic')locking=false;
+ if(t.hasAttribute('data-show')){document.getElementById('pw').type=t.checked?'text':'password';return}
+ if(t.id==='pic'){if(t.files[0])addPhoto(t.files[0]);return}
+ if(t.dataset.f){(['cur','rate','wa'].includes(t.dataset.f)?s:G())[t.dataset.f]=t.dataset.f==='amount'?Math.max(0,Math.round(t.value*100)/100)||'':t.value;setTimeout(save,150)}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='new'||e.target.id==='newwa'))app.querySelector('[data-a=add]').click()});
+app.addEventListener('click',e=>{const u=e.target.closest('[data-u]');if(u){auth(u.dataset.u);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,m=G().members;
+ if(a==='send'){const num=document.getElementById('wa').value.replace(/\D/g,'').replace(/^00/,'');
+  if(!/^[1-9]\d{7,14}$/.test(num)){return say(waHelp)}
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(details()),'_blank','noopener');return}
+ if(a==='mark'&&!isOpen())return say('Payments for this round are not open yet.');
+ const key=a==='mark'?'mark'+i:a;
+ if(['again','fresh','rev','pay','mark'].includes(a)){if(clearing!==key){clearing=key;render();return}}
+ clearing='';
+ if(a==='noclear'){render();return}
+ if(a==='add'){const v=document.getElementById('new').value.trim(),w=waNum(document.getElementById('newwa').value);if(!v)return say('Enter the member’s name.');if(!w)return say(waHelp);
+  if(m.some(x=>x.toLowerCase()===v.toLowerCase()))note='That name is already in the group. Add a surname or initial.';else{m.push(v);s.profiles=s.profiles||{};s.profiles[v]=Object.assign({},s.profiles[v],{wa:w});delete draft.nn;delete draft.nw}
+  save();document.getElementById('new').focus();return}
+ if(a==='prof'){open=i;render();document.getElementById('panel').scrollIntoView({block:'nearest'});return}
+ if(a==='close'){open=-1;render();return}
+ if(a==='keepprof'){if(!waNum(document.getElementById('mwa').value))return say(waHelp);readProfile();note='Profile saved.'}
+ if(['del','up','mix','revprev','rev'].includes(a))open=-1;
+ if(a==='del'&&isF()&&!shared()&&rows().some(t=>t.member===m[i])){note=m[i]+' has Fushai records and can’t be removed until the split.';render();return}
+ if(a==='del'){if(s.profiles&&!(isF()?s.members:s.fu.members).includes(m[i]))delete s.profiles[m[i]];m.splice(i,1)}
+ if(a==='up')[m[i-1],m[i]]=[m[i],m[i-1]];
+ if(a==='mix')makeCycle();
+ if(a==='unlock'){locking=false;render();return}
+ if(a==='go'){if(!locking){locking=true;render();return}s.started=true}
+ locking=false;
+ if(a==='mark'&&!s.paid.includes(i))s.paid=[...s.paid,i];
+ if(a==='pay'){s.history[s.round]=s.amount*m.length;note='Payout recorded for '+m[s.round]+'.';s.round++;s.paid=[]}
+ if(a==='again'||a==='rev'||a==='fresh')s.archive=[...(s.archive||[]),{ended:today(),name:s.name,amount:s.amount,cur:s.cur,freq:s.freq,start:s.start,members:[...s.members],history:[...s.history]}];
+ if(a==='again'||a==='rev')s.prevOrder=[...s.members];
+ if(a==='rev'){s.members.reverse();note='The previous order is reversed. Check it, then start.'}
+ if(a==='revprev'){const kept=[...s.prevOrder].reverse().filter(x=>m.includes(x));s.members=[...kept,...m.filter(x=>!kept.includes(x))];note='Previous order reversed. Any new members are at the end.'}
+ if(a==='fresh'){delete s.prevOrder;s.members=[];s.profiles=Object.fromEntries(s.fu.members.map(x=>[x,prof(x)]));open=-1}
+ if(a==='again'||a==='fresh'||a==='rev'){s.started=false;s.round=0;s.paid=[];s.history=[];s.start=blank().start;Object.values(s.profiles||{}).forEach(f=>delete f.need)}
+ if(a==='copy'){const t=(s.name||'Mukando')+'\n'+(s.round>=m.length?'Cycle complete':`Round ${s.round+1}: ${m[s.round]} receives ${money(s.amount*m.length).replace(esc(s.cur),s.cur)} on ${due(s.round)}\nStill to pay: ${m.filter((_,j)=>!s.paid.includes(j)).join(', ')||'nobody'}`);
+  const fail=()=>{note='Copying is blocked here. Take a screenshot instead.';render()};
+  try{navigator.clipboard.writeText(t).then(()=>{note='Update copied.';render()},fail)}catch(x){fail()}return}
+ save();
+});
+if(joinCode)joinPage();else render();
+if(db){
+ db.auth.onAuthStateChange((event,session)=>{
+  const next=session?session.user:null,changed=(next&&next.id)!==(user&&user.id);
+  user=next;
+  if(event==='PASSWORD_RECOVERY'){recovery=true;render()}
+  if(changed){invite=null;requests=[];reminded=new Set();pool=[];reviews=[];extra='loading';draft={};sure='';s=blank();status='';open=-1;asking=false;recovery=recovery&&!!user}
+  if(user && (changed || event==='INITIAL_SESSION')){
+   ready=false;
+   setTimeout(()=>load(),0);
+  } else if(!user && (changed || event==='INITIAL_SESSION')){ready=true;render()}
+ });
+ /* If the saved session never answers, show the sign-in screen instead of waiting. */
+ setTimeout(()=>{if(!user&&!ready){ready=true;render()}},8000);
+}
+</script>
+</body>
+</html>

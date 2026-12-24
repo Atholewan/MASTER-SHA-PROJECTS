@@ -1,0 +1,413 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Transfer ledger</title>
+<meta name="claude:search" content="Private business ledger for a money transfer and forex exchange service. Staff log each customer transfer (amount in US dollars, EcoCash or cash), the page works out the charge and the rupee payout, tracks which payouts in India are still to be paid, and totals today, this week or this month. Copy the records as CSV. Navy and brass look, works on phones.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Concept: a counting-house ledger. A navy header band, a brass-edged entry form on the left, and on the right a row of period totals above a plain ruled list of transfers. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --field:#EEF1F6; --ink:#0B1F3A; --text:#1B2A3F; --mute:#566478; --line:#DAE1EC;
+  --brass:#C9A24B; --brass-text:#7A5A10; --on-brass:#0B1F3A;
+  --navy:#07152B; --on-navy:#E8EEF8; --on-navy-mute:#AFC0D8;
+  --warn-bg:#FFF0D1; --warn:#8A5300; --good-bg:#E2F3E9; --good:#0F6B3A; --bad:#B3261E;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08101D; --surface:#101D33; --field:#0A1527; --ink:#F1F5FB; --text:#D6DFEC; --mute:#9DAEC5; --line:#233450;
+  --brass:#D6B25A; --brass-text:#E3C36F; --navy:#050E1C;
+  --warn-bg:#3A2B0B; --warn:#F0C066; --good-bg:#0F2E20; --good:#6FD39B; --bad:#FF8A80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08101D; --surface:#101D33; --field:#0A1527; --ink:#F1F5FB; --text:#D6DFEC; --mute:#9DAEC5; --line:#233450;
+  --brass:#D6B25A; --brass-text:#E3C36F; --navy:#050E1C;
+  --warn-bg:#3A2B0B; --warn:#F0C066; --good-bg:#0F2E20; --good:#6FD39B; --bad:#FF8A80; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.5 var(--sans);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);margin:0;line-height:1.15}
+p{margin:0}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button{font-family:inherit}
+.in{width:min(1180px,100%);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{background:var(--navy);color:var(--on-navy);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px}
+.eyebrow{font:600 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.top h1{color:#fff;font-size:1.7rem}
+.bar-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.conn{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--on-navy-mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--on-navy-mute);flex:none}
+.conn[data-s="ok"] .dot{background:#4CD08A}.conn[data-s="warn"] .dot{background:#F0B24A}.conn[data-s="err"] .dot{background:#FF8A80}
+.rate{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:8px;padding:8px 14px;font:600 .88rem var(--sans);cursor:pointer}
+.rate:hover{background:rgba(255,255,255,.1)}
+
+/* rates panel */
+.rates{background:var(--surface);border-bottom:1px solid var(--line)}
+.rates .in{padding-block:18px}
+.rates form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px;align-items:end}
+.rates p.hint{grid-column:1/-1;font-size:.85rem;color:var(--mute)}
+
+/* layout */
+.app{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:24px;align-items:start;padding-block:24px 48px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.entry{border-top:4px solid var(--brass)}
+.panel h2{font-size:1.3rem;margin-bottom:14px}
+
+/* form */
+.f{margin-top:12px;min-width:0}.f:first-of-type{margin-top:0}
+label.l,legend{display:block;font:600 .78rem var(--sans);color:var(--mute);letter-spacing:.03em;margin-bottom:5px;padding:0}
+fieldset{border:0;margin:12px 0 0;padding:0;min-width:0}
+input[type=text],input[type=tel],input[type=number],input[type=date],input[type=search]{width:100%;min-width:0;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:500 1rem var(--sans)}
+input::placeholder{color:var(--mute);opacity:.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.money{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:0 12px}
+.money:focus-within{outline:3px solid var(--brass);outline-offset:1px}
+.money span{font:600 .82rem var(--sans);color:var(--mute)}
+.money input{flex:1;border:0;background:none;outline:0;padding:9px 0;font:600 1.5rem var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);min-width:0;width:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;padding:8px 6px;border-radius:7px;cursor:pointer;font:600 .86rem var(--sans);color:var(--mute);line-height:1.25}
+.seg label small{display:block;font-weight:500;font-size:.72rem;opacity:.85}
+.seg input:checked+label{background:var(--brass);color:var(--on-brass)}
+.seg input:focus-visible+label{outline:3px solid var(--brass);outline-offset:2px}
+.calc{margin-top:16px;background:var(--field);border-radius:12px;padding:14px 14px 4px}
+.calc .cap{font:600 .74rem var(--sans);color:var(--mute);letter-spacing:.04em}
+.calc .big{font:500 2rem/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:2px 0 8px}
+.calc dl{margin:0}
+.calc dl div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}
+.calc dt{color:var(--mute)}.calc dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:12px 20px;font:600 .95rem var(--sans);cursor:pointer;text-decoration:none}
+.gold{background:var(--brass);color:var(--on-brass)}.gold:hover{filter:brightness(1.07)}
+.line{background:none;border:1px solid var(--line);color:var(--text)}.line:hover{border-color:var(--brass)}
+.btn:disabled{opacity:.6;cursor:progress}
+.entry .btn.gold{width:100%;margin-top:16px}
+.msg{min-height:1.3em;margin-top:10px;font-size:.86rem;color:var(--mute)}
+.msg.ok{color:var(--good)}.msg.bad{color:var(--bad)}
+
+/* tiles + toolbar */
+.board{min-width:0}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.tile span{display:block;font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tile b{display:block;font:500 1.55rem/1.2 var(--serif);color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile.pay b{color:var(--warn)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font:600 .92rem var(--sans);color:var(--ink);cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--good)}
+.legal{text-align:center;color:var(--mute);font-size:.82rem;padding:24px 16px 32px}
+.tile.gain b{color:var(--good)}
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.filters .seg{width:auto}
+.filters input[type=search]{flex:1;min-width:150px}
+.small{padding:8px 14px;font-size:.86rem}
+
+/* list */
+.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tx{display:grid;grid-template-columns:64px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.tx:first-child{border-top:0}
+.tx .d{font:600 .82rem var(--sans);color:var(--mute);line-height:1.3}
+.tx b{display:block;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.tx .s{display:block;font-size:.8rem;color:var(--mute);overflow-wrap:anywhere}
+.tx .a b,.tx .p b{font-variant-numeric:tabular-nums}
+.st{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.chip{display:inline-block;border-radius:999px;padding:3px 11px;font:600 .74rem var(--sans);white-space:nowrap}
+.chip.pending{background:var(--warn-bg);color:var(--warn)}.chip.paid{background:var(--good-bg);color:var(--good)}
+.link{background:none;border:0;padding:2px 0;font:600 .8rem var(--sans);color:var(--brass-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link.del{color:var(--mute)}.link.del.sure{color:var(--bad)}
+.acts{display:flex;gap:12px}
+.empty{padding:44px 24px;text-align:center;color:var(--mute)}
+.empty h3{font-size:1.25rem;margin-bottom:6px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:.84rem;color:var(--mute)}
+.csv{margin-top:12px;display:none}
+.csv.show{display:block}
+.csv textarea{width:100%;height:140px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;font:.78rem/1.4 ui-monospace,Menlo,Consolas,monospace}
+
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .tx{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who st" "a p" "d acts"}
+  .tx .who{grid-area:who}.tx .st{grid-area:st}.tx .a{grid-area:a}.tx .p{grid-area:p}.tx .d{grid-area:d}.tx .acts{grid-area:acts;justify-content:flex-end}
+  .rates form{grid-template-columns:1fr 1fr}.rates form .btn{grid-column:1/-1}
+  .top h1{font-size:1.45rem}
+  .tile b{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="in bar">
+  <div><p class="eyebrow">Master SHA Forex Exchange</p><h1>Transfer ledger</h1></div>
+  <div class="bar-r">
+    <p class="conn" id="conn" data-s="warn" role="status"><span class="dot"></span><span id="conn-t">Connecting…</span></p>
+    <button class="rate" id="rate-btn" type="button" aria-expanded="false" aria-controls="rates">Rates and charges</button>
+  </div>
+</div></header>
+
+<section class="rates" id="rates" hidden><div class="in">
+  <form id="rf">
+    <div class="f"><label class="l" for="r-rate">Rate (INR per $1)</label><input id="r-rate" type="number" inputmode="decimal" step="0.01" min="0.01"></div>
+    <div class="f"><label class="l" for="r-buy">Your market rate (INR per $1)</label><input id="r-buy" type="number" inputmode="decimal" step="0.01" min="0.01"></div>
+    <div class="f"><label class="l" for="r-eco">EcoCash charge (%)</label><input id="r-eco" type="number" inputmode="decimal" step="0.01" min="0" max="50"></div>
+    <div class="f"><label class="l" for="r-cash">Cash charge (%)</label><input id="r-cash" type="number" inputmode="decimal" step="0.01" min="0" max="50"></div>
+    <button class="btn gold" type="submit" id="r-save">Save rates</button>
+    <p class="hint">"Rate" is what you pay customers (shown on your website). "Your market rate" is what you get per $1 when you sell on Binance P2P; the difference is your profit. New transfers use these numbers. Every saved transfer keeps the rate and charge it was made with, so changing them never alters past totals.</p>
+    <p class="msg" id="r-msg" role="status" style="grid-column:1/-1;margin:0"></p>
+  </form>
+</div></section>
+
+<main class="in app">
+  <section class="panel entry" aria-labelledby="h-new">
+    <h2 id="h-new">New transfer</h2>
+    <form id="tf" autocomplete="off" novalidate>
+      <div class="f"><label class="l" for="t-name">Customer (sender)</label><input id="t-name" type="text" maxlength="80" placeholder="Name of the person paying" required></div>
+      <div class="two">
+        <div class="f"><label class="l" for="t-phone">WhatsApp number</label><input id="t-phone" type="tel" inputmode="tel" maxlength="30" placeholder="Optional"></div>
+        <div class="f"><label class="l" for="t-date">Date</label><input id="t-date" type="date" required></div>
+      </div>
+      <div class="f"><label class="l" for="t-rec">Recipient in India</label><input id="t-rec" type="text" maxlength="80" placeholder="Optional"></div>
+      <div class="f"><label class="l" for="t-usd">Amount received (USD)</label><div class="money"><span>USD</span><input id="t-usd" type="text" inputmode="decimal" value="100" aria-describedby="t-msg"></div></div>
+      <fieldset><legend>Customer pays with</legend>
+        <div class="seg">
+          <input type="radio" name="m" id="m-eco" value="ecocash" checked><label for="m-eco">EcoCash<small id="m-eco-s">6%</small></label>
+          <input type="radio" name="m" id="m-cash" value="cash"><label for="m-cash">Cash<small id="m-cash-s">5%</small></label>
+        </div></fieldset>
+      <div class="f"><label class="l" for="t-note">Note</label><input id="t-note" type="text" maxlength="200" placeholder="Optional, for example a reference number"></div>
+      <fieldset><legend>Recipient in India</legend>
+        <div class="seg">
+          <input type="radio" name="po" id="po-no" value="no" checked><label for="po-no">Not paid out</label>
+          <input type="radio" name="po" id="po-yes" value="yes"><label for="po-yes">Paid out</label>
+        </div></fieldset>
+      <div class="calc" aria-live="polite">
+        <p class="cap">Recipient in India is paid</p>
+        <p class="big" id="c-inr">&#8377;0.00</p>
+        <dl>
+          <div><dt id="c-feel">Charge</dt><dd id="c-fee">$0.00</dd></div>
+          <div><dt>Amount converted</dt><dd id="c-net">$0.00</dd></div>
+          <div><dt>Rate</dt><dd id="c-rate">$1 = INR 98</dd></div>
+          <div><dt>Your market rate</dt><dd id="c-buy">$1 = INR 102</dd></div>
+          <div><dt>Your profit (rate gain only)</dt><dd id="c-profit" style="color:var(--good)">&#8377;0.00</dd></div>
+        </dl>
+      </div>
+      <button class="btn gold" type="submit" id="t-save">Save transfer</button>
+      <p class="msg" id="t-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="board" aria-label="Transfers">
+    <div class="tools">
+      <h2 style="font-size:1.3rem">Totals</h2>
+      <div class="seg" role="radiogroup" aria-label="Period" id="period">
+        <input type="radio" name="per" id="p-day" value="day" checked><label for="p-day">Today</label>
+        <input type="radio" name="per" id="p-week" value="week"><label for="p-week">7 days</label>
+        <input type="radio" name="per" id="p-month" value="month"><label for="p-month">This month</label>
+        <input type="radio" name="per" id="p-all" value="all"><label for="p-all">All</label>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span>Transfers</span><b id="k-n">0</b></div>
+      <div class="tile"><span>Received (USD)</span><b id="k-usd">$0.00</b></div>
+      <div class="tile"><span>Charges earned</span><b id="k-fee">$0.00</b></div>
+      <div class="tile gain"><span>Your profit (INR), charges not counted</span><b id="k-profit">&#8377;0.00</b></div>
+      <div class="tile pay"><span>Still to pay out</span><b id="k-due">&#8377;0.00</b></div>
+    </div>
+
+    <div class="filters">
+      <div class="seg" role="radiogroup" aria-label="Status">
+        <input type="radio" name="st" id="s-all" value="all" checked><label for="s-all">All</label>
+        <input type="radio" name="st" id="s-pending" value="pending"><label for="s-pending">Not paid out</label>
+        <input type="radio" name="st" id="s-paid" value="paid"><label for="s-paid">Paid out</label>
+      </div>
+      <input type="search" id="q" placeholder="Search name, number or note" aria-label="Search transfers">
+    </div>
+
+    <ul class="list" id="list" aria-live="polite"></ul>
+    <div class="foot"><span id="count"></span><button class="btn line small" type="button" id="csv-btn">Copy as CSV</button></div>
+    <div class="csv" id="csv"><p class="msg" id="csv-msg"></p><textarea id="csv-text" readonly aria-label="CSV text"></textarea></div>
+  </section>
+</main>
+
+<footer class="legal">&copy; <span id="yr">2026</span> Master SHA Forex Exchange. All rights reserved. Private records, not for public use.</footer>
+<script>
+const DEFAULTS = { rate: 98, buy: 102, ecocash: 6, cash: 5 };
+let cfg = { ...DEFAULTS }, rows = [], store = null, loaded = false, loadTimer = 0;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const keyOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const todayKey = () => keyOf(new Date());
+const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const usd = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+const inr = n => "\u20B9" + new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const parse = s => { const v = parseFloat(String(s).replace(/,/g, "").trim()); return isFinite(v) && v >= 0 ? Math.min(v, 1e7) : NaN };
+const pctText = n => (+n).toFixed(2).replace(/\.?0+$/, "") + "%";
+const radio = name => document.querySelector('input[name="' + name + '"]:checked').value;
+const feeOf = m => m === "ecocash" ? cfg.ecocash : cfg.cash;
+const mName = m => m === "ecocash" ? "EcoCash" : "Cash";
+function money(amount, m) { const p = feeOf(m), fee = r2(amount * p / 100), net = r2(amount - fee); const out = r2(net * cfg.rate); return { p, fee, net, inr: out, profit: r2(net * (cfg.buy - cfg.rate)) } }
+function profitOf(r) { return r.buy > 0 ? r2((+r.net) * (+r.buy - +r.rate)) : 0 }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
+
+/* ---------- connection status ---------- */
+function setConn(s, t) { $("conn").dataset.s = s; $("conn-t").textContent = t }
+
+/* ---------- entry form ---------- */
+function labels() {
+  $("m-eco-s").textContent = pctText(cfg.ecocash) + " charge"; $("m-cash-s").textContent = pctText(cfg.cash) + " charge";
+  $("c-rate").textContent = "$1 = INR " + cfg.rate; $("c-buy").textContent = "$1 = INR " + cfg.buy;
+}
+function preview() {
+  const m = radio("m"), v = parse($("t-usd").value);
+  $("c-feel").textContent = mName(m) + " charge (" + pctText(feeOf(m)) + ")";
+  if (!(v > 0)) { $("c-inr").textContent = inr(0); $("c-fee").textContent = usd(0); $("c-net").textContent = usd(0); $("c-profit").textContent = inr(0); return null }
+  const x = money(v, m); $("c-inr").textContent = inr(x.inr); $("c-fee").textContent = usd(x.fee); $("c-net").textContent = usd(x.net); $("c-profit").textContent = inr(x.profit) + " (" + usd(r2(x.profit / cfg.buy)) + ")"; return { v, m, ...x };
+}
+function say(id, text, kind) { const e = $(id); e.textContent = text; e.className = "msg" + (kind ? " " + kind : "") }
+
+$("tf").addEventListener("input", preview);
+document.querySelectorAll('input[name="m"]').forEach(r => r.addEventListener("change", preview));
+$("t-date").value = todayKey();
+
+$("tf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const paidNow = radio("po") === "yes", name = $("t-name").value.trim(), p = preview(), date = $("t-date").value;
+  if (!name) { say("t-msg", "Enter the customer's name.", "bad"); $("t-name").focus(); return }
+  if (!p) { say("t-msg", "Enter an amount greater than zero.", "bad"); $("t-usd").focus(); return }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { say("t-msg", "Choose a date.", "bad"); $("t-date").focus(); return }
+  const doc = {
+    createdAt: new Date().toISOString(), date, customer: name, phone: $("t-phone").value.trim(), recipient: $("t-rec").value.trim(),
+    note: $("t-note").value.trim(), method: p.m, usd: p.v, feePct: p.p, fee: p.fee, net: p.net, rate: cfg.rate, buy: cfg.buy, profit: p.profit, inr: p.inr, status: paidNow ? "paid" : "pending", paidAt: paidNow ? new Date().toISOString() : null
+  };
+  const btn = $("t-save"); btn.disabled = true; say("t-msg", "Saving…");
+  try {
+    if (store) { const ref = store.collection("transfers").doc(); await ref.set(doc) }
+    else { rows.unshift({ id: "local" + Date.now(), ...doc }); render() }
+    say("t-msg", "Saved. " + name + ": pay " + inr(p.inr) + " in India.", "ok");
+    ["t-name", "t-phone", "t-rec", "t-note"].forEach(i => $(i).value = ""); $("t-usd").value = ""; $("po-no").checked = true; preview(); $("t-name").focus();
+  } catch (err) {
+    say("t-msg", err && err.code === "quota_exceeded" ? "The ledger is full. Delete old transfers to add new ones." : "Could not save. Check your connection and try again.", "bad");
+  } finally { btn.disabled = false }
+});
+
+/* ---------- rates panel ---------- */
+$("rate-btn").addEventListener("click", () => {
+  const open = $("rates").hidden; $("rates").hidden = !open; $("rate-btn").setAttribute("aria-expanded", open);
+  if (open) fillRates(true);
+});
+function fillRates(force) {
+  if (!force && $("rates").contains(document.activeElement)) return;
+  $("r-rate").value = cfg.rate; $("r-buy").value = cfg.buy; $("r-eco").value = cfg.ecocash; $("r-cash").value = cfg.cash;
+}
+$("rf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const n = { rate: parseFloat($("r-rate").value), buy: parseFloat($("r-buy").value), ecocash: parseFloat($("r-eco").value), cash: parseFloat($("r-cash").value) };
+  if (!(n.rate > 0) || !(n.buy > 0) || !(n.ecocash >= 0 && n.ecocash <= 50) || !(n.cash >= 0 && n.cash <= 50)) { say("r-msg", "Enter both rates above zero and charges from 0 to 50 percent.", "bad"); return }
+  const b = $("r-save"); b.disabled = true;
+  try { if (store) await store.doc("config/rates").set(n); cfg = { ...n }; labels(); preview(); say("r-msg", store ? "Rates saved." : "Rates changed for this visit only (not connected).", "ok") }
+  catch (err) { say("r-msg", "Could not save the rates. Try again.", "bad") }
+  finally { b.disabled = false }
+});
+
+/* ---------- filters, totals, list ---------- */
+function inPeriod(r, per) {
+  if (per === "all") return true;
+  const t = todayKey();
+  if (per === "day") return r.date === t;
+  if (per === "month") return r.date.slice(0, 7) === t.slice(0, 7);
+  const d = new Date(); d.setDate(d.getDate() - 6); return r.date >= keyOf(d);
+}
+function fmtDate(k) {
+  const d = new Date(k + "T00:00:00"), same = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString("en-GB", same ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "2-digit" });
+}
+function visible() {
+  const per = radio("per"), st = radio("st"), q = $("q").value.trim().toLowerCase();
+  const inP = rows.filter(r => inPeriod(r, per));
+  const list = inP.filter(r => (st === "all" || r.status === st) && (!q || [r.customer, r.phone, r.recipient, r.note].join(" ").toLowerCase().includes(q)));
+  return { inP, list };
+}
+function render() {
+  const { inP, list } = visible();
+  $("k-n").textContent = inP.length;
+  $("k-usd").textContent = usd(inP.reduce((s, r) => s + r.usd, 0));
+  $("k-fee").textContent = usd(inP.reduce((s, r) => s + r.fee, 0));
+  $("k-profit").textContent = inr(inP.reduce((s, r) => s + profitOf(r), 0));
+  $("k-due").textContent = inr(inP.filter(r => r.status === "pending").reduce((s, r) => s + r.inr, 0));
+  const ul = $("list"); ul.textContent = "";
+  if (!loaded) { const li = el("li", "empty"); li.appendChild(el("p", "", "Loading your ledger…")); ul.appendChild(li) }
+  else if (!list.length) {
+    const li = el("li", "empty");
+    if (!rows.length) { li.appendChild(el("h3", "", "No transfers yet")); li.appendChild(el("p", "", "Fill in the form and tap Save transfer. Each one shows here with its charge, the rupees to pay out, and whether the payout is done.")) }
+    else { li.appendChild(el("h3", "", "Nothing matches")); li.appendChild(el("p", "", "Try another period or clear the search.")) }
+    ul.appendChild(li);
+  }
+  else list.forEach(r => ul.appendChild(row(r)));
+  $("count").textContent = loaded ? list.length + " shown, " + rows.length + " in the ledger" : "";
+}
+function row(r) {
+  const li = el("li", "tx");
+  li.appendChild(el("div", "d num", fmtDate(r.date)));
+  const who = el("div", "who"); who.appendChild(el("b", "", r.customer));
+  const bits = []; if (r.recipient) bits.push("to " + r.recipient); if (r.phone) bits.push(r.phone); if (r.note) bits.push(r.note);
+  if (bits.length) who.appendChild(el("span", "s", bits.join(" \u00B7 "))); li.appendChild(who);
+  const a = el("div", "a"); a.appendChild(el("b", "", usd(r.usd))); a.appendChild(el("span", "s num", "charge " + usd(r.fee) + " (" + pctText(r.feePct) + ")")); li.appendChild(a);
+  const p = el("div", "p"); p.appendChild(el("b", "", inr(r.inr))); p.appendChild(el("span", "s num", mName(r.method) + " \u00B7 rate " + r.rate + (r.buy > 0 ? " \u00B7 profit " + inr(profitOf(r)) : ""))); li.appendChild(p);
+  const st = el("div", "st"); st.appendChild(el("span", "chip " + r.status, r.status === "paid" ? "Paid out" : "Not paid out"));
+  const acts = el("div", "acts");
+  const tog = el("button", "link", r.status === "paid" ? "Undo" : "Mark paid out"); tog.type = "button"; tog.addEventListener("click", () => setStatus(r, r.status === "paid" ? "pending" : "paid")); acts.appendChild(tog);
+  const del = el("button", "link del", "Delete"); del.type = "button"; let t = 0;
+  del.addEventListener("click", () => {
+    if (!del.classList.contains("sure")) { del.classList.add("sure"); del.textContent = "Sure? Tap again"; t = setTimeout(() => { del.classList.remove("sure"); del.textContent = "Delete" }, 4000); return }
+    clearTimeout(t); remove(r);
+  });
+  acts.appendChild(del); st.appendChild(acts); li.appendChild(st);
+  return li;
+}
+async function setStatus(r, status) {
+  const patch = { status, paidAt: status === "paid" ? new Date().toISOString() : null };
+  try { if (store) await store.collection("transfers").doc(r.id).update(patch); else { Object.assign(r, patch); render() } }
+  catch (e) { setConn("err", "Could not update. Try again.") }
+}
+async function remove(r) {
+  try { if (store) await store.collection("transfers").doc(r.id).delete(); else { rows = rows.filter(x => x !== r); render() } }
+  catch (e) { setConn("err", "Could not delete. Try again.") }
+}
+document.querySelectorAll('input[name="per"],input[name="st"]').forEach(r => r.addEventListener("change", render));
+$("q").addEventListener("input", render);
+
+/* ---------- CSV ---------- */
+const cell = v => { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"' };
+function csvText(list) {
+  const head = ["Date", "Customer", "WhatsApp", "Recipient", "Pay method", "USD received", "Charge %", "Charge USD", "USD converted", "Rate", "INR payout", "Your market rate", "Profit INR", "Status", "Note"];
+  return [head].concat(list.map(r => [r.date, r.customer, r.phone, r.recipient, mName(r.method), r.usd, r.feePct, r.fee, r.net, r.rate, r.inr, r.buy == null ? "" : r.buy, r.buy > 0 ? profitOf(r) : "", r.status === "paid" ? "Paid out" : "Not paid out", r.note])).map(l => l.map(cell).join(",")).join("\n");
+}
+$("csv-btn").addEventListener("click", async () => {
+  const { list } = visible(), text = csvText(list), box = $("csv"), ta = $("csv-text");
+  if (!list.length) { box.classList.add("show"); ta.value = ""; say("csv-msg", "There are no transfers to copy for this view."); return }
+  ta.value = text;
+  try { await navigator.clipboard.writeText(text); box.classList.add("show"); say("csv-msg", "Copied " + list.length + " transfers. Paste them into Excel or Google Sheets.", "ok") }
+  catch (e) { box.classList.add("show"); ta.focus(); ta.select(); say("csv-msg", "Select all and copy this text, then paste it into Excel or Google Sheets.") }
+});
+
+/* ---------- saved data ---------- */
+$("yr").textContent = new Date().getFullYear();
+labels(); preview(); fillRates(true); render();
+(async () => {
+  const db = await (window.claude && window.claude.use ? window.claude.use("db") : null);
+  if (!db) { loaded = true; setConn("warn", "Not saving: open the saved copy to keep records"); render(); return }
+  store = db; setConn("warn", "Loading saved records…");
+  loadTimer = setTimeout(() => { if (!loaded) setConn("warn", "Can't reach saved records yet. Still trying…") }, 10000);
+  db.doc("config/rates").onSnapshot(s => {
+    if (s.exists) { const d = s.data(); cfg = { rate: +d.rate > 0 ? +d.rate : DEFAULTS.rate, buy: +d.buy > 0 ? +d.buy : DEFAULTS.buy, ecocash: isFinite(+d.ecocash) ? +d.ecocash : DEFAULTS.ecocash, cash: isFinite(+d.cash) ? +d.cash : DEFAULTS.cash } }
+    labels(); preview(); fillRates(false);
+  }, () => {});
+  db.collection("transfers").orderBy("createdAt", "desc").limit(1000).onSnapshot(s => {
+    rows = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.date && isFinite(+r.usd));
+    if (!s.metadata.fromCache) { loaded = true; clearTimeout(loadTimer); setConn("ok", "Saved to your ledger") }
+    render();
+  }, e => { loaded = true; clearTimeout(loadTimer); setConn("err", e && e.code === "revoked" ? "Access to the ledger was removed" : "Could not load saved records"); render() });
+})();
+</script>
+
+</body></html>

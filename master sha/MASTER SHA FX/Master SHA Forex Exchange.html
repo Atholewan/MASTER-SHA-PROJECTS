@@ -1,0 +1,397 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Master SHA Forex Exchangez</title>
+<meta name="claude:search" content="Website for Master SHA Forex Exchange, a currency exchange and money transfer service. Visitors use a forex calculator to convert US dollars and Indian rupees at 1 USD = 98 INR, work out transfer charges (EcoCash 6%, cash 5%) for sending money from Zimbabwe or South Africa to India, and message the team on WhatsApp. Navy and brass look, bureau de change rate board.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Concept: a bureau de change rate board. The calculator sits in the hero beside a navy board of the three numbers that matter (rate, EcoCash charge, cash charge). */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --field:#EEF1F7; --ink:#0B1F3A; --text:#1B2A3F; --mute:#566478; --line:#DAE1EC;
+  --brass:#C9A24B; --brass-text:#7A5A10; --on-brass:#0B1F3A;
+  --navy:#07152B; --navy2:#13305A; --on-navy:#E8EEF8; --on-navy-mute:#B3C2D8;
+  --wa:#0F7A41; --wa-hover:#0B6535;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08101D; --surface:#101D33; --field:#0A1527; --ink:#F1F5FB; --text:#D6DFEC; --mute:#9DAEC5; --line:#233450;
+  --brass:#D6B25A; --brass-text:#E3C36F; --navy:#050E1C; --navy2:#0F2748; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08101D; --surface:#101D33; --field:#0A1527; --ink:#F1F5FB; --text:#D6DFEC; --mute:#9DAEC5; --line:#233450;
+  --brass:#D6B25A; --brass-text:#E3C36F; --navy:#050E1C; --navy2:#0F2748; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.in{width:min(1140px,100%);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:0;border-radius:8px;padding:13px 22px;font:600 .96rem var(--sans);cursor:pointer;transition:background .2s}
+.gold{background:var(--brass);color:var(--on-brass)}.gold:hover{filter:brightness(1.08)}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:var(--wa-hover)}
+.btn svg{width:20px;height:20px;flex:none}
+.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding-block:6px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.brand img{height:54px;width:auto;flex:none;display:block}
+.bn{font:600 1rem var(--serif);letter-spacing:.04em;line-height:1.1}
+.bn small{display:block;font:500 .6rem var(--sans);letter-spacing:.2em;color:var(--brass);margin-top:4px}
+.nav nav{display:flex;align-items:center;gap:22px}
+.nav nav a{color:var(--on-navy);text-decoration:none;font-size:.92rem;font-weight:500}.nav nav a:hover{color:var(--brass)}
+.nav .btn{padding:10px 16px;font-size:.9rem}
+.nav nav a.btn{color:#fff}
+
+/* hero */
+.hero{background:radial-gradient(800px 480px at 90% 0%,rgba(201,162,75,.22),transparent 60%),radial-gradient(700px 520px at 0% 100%,rgba(29,68,114,.7),transparent 62%),linear-gradient(165deg,var(--navy) 0%,var(--navy2) 100%);color:var(--on-navy)}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;padding-block:64px 72px}
+.hero-copy{min-width:0}
+.eyebrow{font:600 .74rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,4.8vw,3.6rem);letter-spacing:-.015em;margin-bottom:18px}
+.hero-copy>p{color:var(--on-navy-mute);font-size:1.08rem;max-width:34em;margin-bottom:28px}
+.board{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-bottom:26px}
+.plate{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;min-width:0}
+.plate span{display:block;font:600 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-mute)}
+.plate b{display:block;font:600 1.7rem/1.15 var(--serif);color:var(--brass);margin-top:4px;font-variant-numeric:tabular-nums}
+.corr{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;margin:0 0 26px;padding:0}
+.corr li{display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:.9rem;font-weight:500;color:#fff}
+.corr svg{width:15px;height:15px;color:var(--brass)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* calculator */
+.calc{background:var(--surface);color:var(--text);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);min-width:0}
+.calc h2{font-size:1.35rem;margin-bottom:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lab{font:600 .78rem var(--sans);color:var(--mute);letter-spacing:.04em;margin-bottom:6px;padding:0;display:block}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;padding:9px 6px;border-radius:7px;cursor:pointer;font:600 .88rem var(--sans);color:var(--mute);line-height:1.25}
+.seg label small{display:block;font-weight:500;font-size:.74rem;opacity:.85}
+.seg input:checked+label{background:var(--brass);color:var(--on-brass)}
+.seg input:focus-visible+label{outline:3px solid var(--brass);outline-offset:2px}
+.row{margin-top:14px}
+.amt{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.amt:focus-within{outline:3px solid var(--brass);outline-offset:1px}
+.amt span{font:600 .85rem var(--sans);color:var(--mute);flex:none}
+.amt input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);font:600 1.6rem var(--sans);font-variant-numeric:tabular-nums;padding:11px 0;outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:600 .8rem var(--sans);cursor:pointer}
+.chip:hover{border-color:var(--brass)}
+.result{margin-top:16px;background:var(--field);border-radius:12px;padding:16px 16px 6px}
+.result .big{font:500 clamp(1.9rem,6vw,2.6rem)/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result .cap{font:600 .78rem var(--sans);color:var(--mute);letter-spacing:.04em;margin-bottom:4px}
+dl.bk{margin:12px 0 0}
+dl.bk div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+dl.bk dt{color:var(--mute)}dl.bk dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.calc .btn{width:100%;margin-top:14px}
+.fine{font-size:.78rem;color:var(--mute);margin-top:10px}
+.conv{display:grid;gap:12px}
+.eq{font-size:.9rem;color:var(--mute);margin-top:4px}
+
+/* sections */
+section{padding-block:76px}
+.head{max-width:640px;margin-bottom:34px}
+.head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:10px;letter-spacing:-.01em}
+.head p{color:var(--mute)}
+.alt{background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{border-top:3px solid var(--brass);padding-top:16px;min-width:0}
+.steps li::before{counter-increment:s;content:"Step " counter(s);font:600 .8rem var(--sans);color:var(--brass-text);letter-spacing:.04em}
+.steps h3{font-size:1.2rem;margin:6px 0 6px}
+.steps p{color:var(--mute);font-size:.94rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:var(--field)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink)}
+td.n{font-variant-numeric:tabular-nums}
+.note{margin-top:14px;font-size:.9rem;color:var(--mute);max-width:70ch}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass-text);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute);padding-top:10px;max-width:62ch}
+.faq{max-width:780px}
+
+/* contact */
+.contact{background:var(--navy);color:var(--on-navy)}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contact h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:12px}
+.contact p{color:var(--on-navy-mute);max-width:34em}
+.cl{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.cl li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.05);min-width:0}
+.cl b{display:block;font:600 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
+.cl span.v{color:#fff;font-weight:600;overflow-wrap:anywhere;user-select:all}
+.cl .info{min-width:0}
+.copy{flex:none;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:6px;padding:6px 12px;font:600 .8rem var(--sans);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.12)}
+.contact .btn{margin-top:22px}
+footer{background:var(--navy);color:var(--on-navy-mute);padding-block:22px 28px;font-size:.82rem;border-top:1px solid rgba(255,255,255,.1)}
+footer p+p{margin-top:6px}
+
+/* floating whatsapp */
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font:600 .92rem var(--sans);padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fab:hover{background:var(--wa-hover)}.fab svg{width:22px;height:22px}
+
+@media (max-width:960px){
+  .hero .in,.contact .in{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .nav nav a:not(.btn){display:none}
+  .bn small{display:none}
+  .board{grid-template-columns:1fr 1fr}.board .plate:first-child{grid-column:1/-1}
+  .hero .in{padding-block:40px 48px}
+  section{padding-block:56px}
+  .steps{grid-template-columns:1fr}
+  .fab span{display:none}.fab{padding:14px}
+  .calc{padding:18px}
+}
+@media (max-width:560px){th,td{padding:12px 10px;font-size:.88rem}th{font-size:.64rem;letter-spacing:.06em}}
+@media (max-width:420px){.brand img{height:44px}.nav .btn{padding:9px 12px}.bn{font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.5.1-.6.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.7-1.700c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 12 12 0 0 0 4.600 4c1.700.7 1.700.5 2 .5a2.800 2.800 0 0 0 1.800-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header><div class="in nav">
+  <a class="brand" href="#top" aria-label="Master SHA Forex Exchange home"><img alt="" width="73" height="54" src="data:image/webp;base64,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"><span class="bn">MASTER SHA<small>FOREX EXCHANGE</small></span></a>
+  <nav aria-label="Main"><a href="#calculator">Calculator</a><a href="#how">How it works</a><a href="#charges">Charges</a><a href="#faq">FAQ</a><a class="btn wa" href="#" data-wa="hello"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="in">
+  <div class="hero-copy">
+    <p class="eyebrow">Forex and money transfer</p>
+    <h1>Send money from Zimbabwe and South Africa to India.</h1>
+    <p>Work out exactly what your family in India receives before you send. Our rate is fixed at $1 = INR 98, with a clear charge for EcoCash or cash.</p>
+    <div class="board" role="group" aria-label="Rates and charges">
+      <div class="plate"><span>USD to INR</span><b id="b-rate">$1 = 98</b></div>
+      <div class="plate"><span>EcoCash charge</span><b id="b-eco">6%</b></div>
+      <div class="plate"><span>Cash charge</span><b id="b-cash">5%</b></div>
+    </div>
+    <ul class="corr" aria-label="Routes">
+      <li>Zimbabwe <svg aria-hidden="true"><use href="#arr"/></svg> India</li>
+      <li>South Africa <svg aria-hidden="true"><use href="#arr"/></svg> India</li>
+    </ul>
+    <div class="acts">
+      <a class="btn wa" href="#" data-wa="hello"><svg aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a>
+      <a class="btn ghost" href="#charges">See charges</a>
+    </div>
+  </div>
+
+  <div class="calc" id="calculator">
+    <h2>Forex calculator</h2>
+    <fieldset>
+      <legend>Choose a tool</legend>
+      <div class="seg">
+        <input type="radio" name="tool" id="t-send" value="send" checked><label for="t-send">Send to India</label>
+        <input type="radio" name="tool" id="t-conv" value="conv"><label for="t-conv">USD / INR converter</label>
+      </div>
+    </fieldset>
+
+    <div id="p-send">
+      <fieldset class="row"><legend>Sending from</legend>
+        <div class="seg">
+          <input type="radio" name="from" id="f-zw" value="Zimbabwe" checked><label for="f-zw">Zimbabwe</label>
+          <input type="radio" name="from" id="f-za" value="South Africa"><label for="f-za">South Africa</label>
+        </div></fieldset>
+      <fieldset class="row"><legend>Pay with</legend>
+        <div class="seg">
+          <input type="radio" name="pay" id="m-eco" value="ecocash" checked><label for="m-eco">EcoCash<small>6% charge</small></label>
+          <input type="radio" name="pay" id="m-cash" value="cash"><label for="m-cash">Cash<small>5% charge</small></label>
+        </div></fieldset>
+      <fieldset class="row"><legend>I know the amount</legend>
+        <div class="seg">
+          <input type="radio" name="mode" id="a-usd" value="usd" checked><label for="a-usd">I send (USD)</label>
+          <input type="radio" name="mode" id="a-inr" value="inr"><label for="a-inr">They get (INR)</label>
+        </div></fieldset>
+      <div class="row">
+        <label class="lab" for="amt" id="amt-lab">Amount you send</label>
+        <div class="amt"><span id="amt-cur">USD</span><input id="amt" inputmode="decimal" autocomplete="off" value="100" aria-describedby="amt-err"></div>
+        <div class="chips" id="chips"></div>
+        <p class="fine" id="amt-err" role="status" aria-live="polite"></p>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="cap">Your recipient in India gets</p>
+        <p class="big" id="r-inr">&#8377;0.00</p>
+        <dl class="bk">
+          <div><dt>You send</dt><dd id="r-send">$0.00</dd></div>
+          <div><dt id="r-feel">Charge</dt><dd id="r-fee">$0.00</dd></div>
+          <div><dt>Amount converted</dt><dd id="r-net">$0.00</dd></div>
+          <div><dt>Rate</dt><dd id="r-rate">$1 = INR 98</dd></div>
+        </dl>
+      </div>
+      <a class="btn wa" href="#" id="wa-quote"><svg aria-hidden="true"><use href="#wa"/></svg>Send this quote on WhatsApp</a>
+      <p class="fine">Charges are taken from the amount you send, then the rest is converted. Always confirm your final quote with our team before you pay.</p>
+    </div>
+
+    <div id="p-conv" hidden>
+      <div class="conv row">
+        <div><label class="lab" for="c-usd">US dollars</label><div class="amt"><span>USD</span><input id="c-usd" inputmode="decimal" autocomplete="off" value="100"></div></div>
+        <div><label class="lab" for="c-inr">Indian rupees</label><div class="amt"><span>INR</span><input id="c-inr" inputmode="decimal" autocomplete="off" value="9,800"></div></div>
+        <p class="eq">Rate used: <b class="num" id="c-rate">$1 = INR 98</b>. This converts at our rate with no transfer charge added. For a transfer, use the Send to India tab.</p>
+      </div>
+      <a class="btn wa" href="#" id="wa-conv"><svg aria-hidden="true"><use href="#wa"/></svg>Ask about this on WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="in">
+  <div class="head"><h2>How sending works</h2><p>Four steps. Payment and payout details are confirmed with our team on WhatsApp, so you always know what happens next.</p></div>
+  <ol class="steps">
+    <li><h3>Get your quote</h3><p>Enter the amount in the calculator and see what your recipient in India will receive.</p></li>
+    <li><h3>Message us</h3><p>Tap the WhatsApp button. Your quote is filled in for you.</p></li>
+    <li><h3>Pay by EcoCash or cash</h3><p>We confirm the details and the final amount before you pay.</p></li>
+    <li><h3>Money goes to India</h3><p>Your recipient receives the rupees at our rate of $1 = INR 98.</p></li>
+  </ol>
+</div></section>
+
+<section class="alt" id="charges"><div class="in">
+  <div class="head"><h2>Rates and charges</h2><p>One rate, two charges. The example below shows what happens to $100 sent from Zimbabwe or South Africa.</p></div>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Pay with</th><th scope="col">Charge</th><th scope="col">Charge on $100</th><th scope="col">Recipient gets</th></tr></thead>
+    <tbody>
+      <tr><td><b>EcoCash</b></td><td class="n" id="x-eco-p"></td><td class="n" id="x-eco-f"></td><td class="n"><b id="x-eco-i"></b></td></tr>
+      <tr><td><b>Cash</b></td><td class="n" id="x-cash-p"></td><td class="n" id="x-cash-f"></td><td class="n"><b id="x-cash-i"></b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Quotes are in US dollars. Sending from South Africa in rand? Ask us on WhatsApp for the rand amount that matches your dollar quote.</p>
+</div></section>
+
+<section id="faq"><div class="in">
+  <div class="head"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>What rate do you use?</summary><p>Our rate is $1 = INR 98.</p></details>
+    <details><summary>How are the charges worked out?</summary><p>The charge is a percentage of the amount you send: 6% when you pay by EcoCash and 5% when you pay in cash. It is taken off first, and the rest is converted to rupees. The calculator shows every step.</p></details>
+    <details><summary>Can I send from South Africa?</summary><p>Yes. We send from both Zimbabwe and South Africa to India. The calculator works in US dollars. Message us on WhatsApp and we will confirm the amount in your own currency.</p></details>
+    <details><summary>Can I work out how much to send so my family gets a set amount?</summary><p>Yes. In the calculator choose "They get (INR)", enter the rupee amount, and it shows how much you need to send including the charge.</p></details>
+    <details><summary>Can the rate or charges change?</summary><p>Rates and charges can change, so confirm your final quote with our team on WhatsApp before you pay.</p></details>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="in">
+  <div>
+    <h2>Ready to send? Message us.</h2>
+    <p>Tell us where you are sending from, how much and how you will pay. We reply with your final quote.</p>
+    <a class="btn wa" href="#" data-wa="hello"><svg aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a>
+  </div>
+  <ul class="cl">
+    <li><div class="info"><b>WhatsApp and phone</b><span class="v">+91 72170 11241</span></div><button class="copy" type="button" data-copy="+917217011241">Copy</button></li>
+    <li><div class="info"><b>Email</b><span class="v">mastershaglobal@gmail.com</span></div><button class="copy" type="button" data-copy="mastershaglobal@gmail.com">Copy</button></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p><b>MASTER SHA FOREX EXCHANGE</b> &middot; Zimbabwe to India &middot; South Africa to India</p>
+  <p>Rates and charges can change. Confirm your final quote before you send. Follow the foreign exchange and money transfer rules of the countries you send from and to.</p>
+</div></footer>
+
+<a class="fab" href="#" data-wa="hello" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>Chat on WhatsApp</span></a>
+
+<script>
+/* Edit these three numbers to change the rate and charges everywhere on the page. */
+const RATE = 98;                         /* INR per 1 USD */
+const FEE = { ecocash: 0.06, cash: 0.05 }; /* share of the amount sent */
+const WA_NUMBER = "917217011241";        /* digits only, with country code */
+
+const $ = id => document.getElementById(id);
+const usd = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+const inr = n => "\u20B9" + new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const pct = f => (f * 100).toFixed(0) + "%";
+const parse = s => { const v = parseFloat(String(s).replace(/,/g, "").trim()); return isFinite(v) && v >= 0 ? Math.min(v, 1e9) : NaN };
+const checked = name => document.querySelector('input[name="' + name + '"]:checked').value;
+const rateText = "$1 = INR " + RATE;
+
+function waLink(text) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text) }
+const hello = "Hello Master SHA Forex Exchange, I would like to send money to India.";
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(hello); a.target = "_blank"; a.rel = "noopener noreferrer" });
+
+/* rate board + charges table, all from the constants above */
+$("b-rate").textContent = "$1 = " + RATE; $("b-eco").textContent = pct(FEE.ecocash); $("b-cash").textContent = pct(FEE.cash);
+$("r-rate").textContent = rateText; $("c-rate").textContent = rateText;
+[["eco", FEE.ecocash], ["cash", FEE.cash]].forEach(([k, f]) => {
+  const fee = 100 * f, net = 100 - fee;
+  $("x-" + k + "-p").textContent = pct(f); $("x-" + k + "-f").textContent = usd(fee);
+  $("x-" + k + "-i").textContent = inr(net * RATE);
+});
+document.querySelectorAll('label[for="m-eco"] small').forEach(s => s.textContent = pct(FEE.ecocash) + " charge");
+document.querySelectorAll('label[for="m-cash"] small').forEach(s => s.textContent = pct(FEE.cash) + " charge");
+
+/* tabs */
+document.querySelectorAll('input[name="tool"]').forEach(r => r.addEventListener("change", () => {
+  const send = checked("tool") === "send"; $("p-send").hidden = !send; $("p-conv").hidden = send;
+}));
+
+/* send calculator */
+let last = null;
+function chipsFor(mode) {
+  const vals = mode === "usd" ? [50, 100, 200, 500] : [5000, 10000, 25000, 50000];
+  $("chips").innerHTML = vals.map(v => '<button type="button" class="chip" data-v="' + v + '">' + (mode === "usd" ? "$" : "\u20B9") + v.toLocaleString("en-US") + "</button>").join("");
+}
+function calc() {
+  const mode = checked("mode"), method = checked("pay"), from = checked("from"), f = FEE[method], v = parse($("amt").value);
+  const label = method === "ecocash" ? "EcoCash" : "Cash";
+  $("r-feel").textContent = label + " charge (" + pct(f) + ")";
+  if (!(v > 0)) {
+    $("amt-err").textContent = $("amt").value.trim() === "" ? "Enter an amount to see your quote." : "Enter a number greater than zero.";
+    ["r-inr"].forEach(i => $(i).textContent = inr(0)); ["r-send", "r-fee", "r-net"].forEach(i => $(i).textContent = usd(0));
+    last = null; $("wa-quote").href = waLink(hello); return;
+  }
+  $("amt-err").textContent = "";
+  let send, net, out;
+  if (mode === "usd") { send = v; net = send * (1 - f); out = net * RATE }
+  else { out = v; net = out / RATE; send = net / (1 - f) }
+  const fee = send - net;
+  $("r-inr").textContent = inr(out); $("r-send").textContent = usd(send); $("r-fee").textContent = usd(fee); $("r-net").textContent = usd(net);
+  last = { from, label, f, send, out };
+  $("wa-quote").href = waLink("Hello Master SHA Forex Exchange, I want to send money from " + from + " to India.\nI send: " + usd(send) + " (" + label + ", " + pct(f) + " charge)\nRecipient gets: " + inr(out) + " at " + rateText + ".\nPlease confirm this quote.");
+}
+function setMode() {
+  const m = checked("mode");
+  $("amt-lab").textContent = m === "usd" ? "Amount you send" : "Amount your recipient should get";
+  $("amt-cur").textContent = m === "usd" ? "USD" : "INR";
+  $("amt").value = m === "usd" ? "100" : "10,000"; chipsFor(m); calc();
+}
+document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener("change", setMode));
+document.querySelectorAll('input[name="pay"],input[name="from"]').forEach(r => r.addEventListener("change", calc));
+$("amt").addEventListener("input", calc);
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; $("amt").value = Number(b.dataset.v).toLocaleString("en-US"); calc() });
+chipsFor("usd"); calc();
+
+/* converter */
+const nf = d => new Intl.NumberFormat("en-US", { maximumFractionDigits: d });
+function convUsd() { const v = parse($("c-usd").value); $("c-inr").value = isNaN(v) ? "" : nf(2).format(v * RATE); convWa() }
+function convInr() { const v = parse($("c-inr").value); $("c-usd").value = isNaN(v) ? "" : nf(2).format(v / RATE); convWa() }
+function convWa() {
+  const u = parse($("c-usd").value), i = parse($("c-inr").value);
+  $("wa-conv").href = waLink(isNaN(u) || isNaN(i) ? hello : "Hello Master SHA Forex Exchange, I would like to exchange " + usd(u) + " / " + inr(i) + " at " + rateText + ".");
+}
+$("c-usd").addEventListener("input", convUsd); $("c-inr").addEventListener("input", convInr);
+$("wa-conv").target = "_blank"; $("wa-conv").rel = "noopener noreferrer"; $("wa-quote").target = "_blank"; $("wa-quote").rel = "noopener noreferrer";
+convUsd();
+
+/* copy buttons */
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  const done = () => { const t = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = t, 1500) };
+  try { await navigator.clipboard.writeText(b.dataset.copy); done() }
+  catch (e) { const s = b.previousElementSibling.querySelector(".v"), r = document.createRange(); r.selectNodeContents(s); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Selected" }
+}));
+</script>
+
+</body></html>
